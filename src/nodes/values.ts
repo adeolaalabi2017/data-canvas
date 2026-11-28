@@ -1,0 +1,43 @@
+import { lit } from '../engine/sql';
+
+export type Decimal = 'point' | 'comma';
+export type CompareAs = 'text' | 'number' | 'date';
+
+/** Digits before the separator that still fit DECIMAL(38,10). */
+const MAX_WHOLE_DIGITS = 28;
+
+const marks = (decimal: Decimal) => (decimal === 'point' ? { mark: '.', group: ',' } : { mark: ',', group: '.' });
+
+/** Thousands separators are accepted only in groups of three, so "1,5" is never read as 15. */
+function pattern(decimal: Decimal): string {
+  const { mark, group } = marks(decimal);
+  const m = `[${mark}]`;
+  return `^[+-]?(([0-9]{1,3}([${group}][0-9]{3})+|[0-9]+)(${m}[0-9]+)?|${m}[0-9]+)$`;
+}
+
+export function isNumber(value: string, decimal: Decimal): boolean {
+  const trimmed = value.trim();
+  if (!new RegExp(pattern(decimal)).test(trimmed)) return false;
+  const { mark } = marks(decimal);
+  return trimmed.split(mark)[0].replace(/[^0-9]/g, '').replace(/^0+/, '').length <= MAX_WHOLE_DIGITS;
+}
+
+/** The number a text value holds, as DECIMAL(38,10), or NULL when it is not one. */
+export function numberSQL(expr: string, decimal: Decimal): string {
+  const { mark, group } = marks(decimal);
+  const text = `trim(${expr}, ' ' || chr(9) || chr(10) || chr(13))`;
+  const plain = `ltrim(replace(replace(${text}, ${lit(group)}, ''), ${lit(mark)}, '.'), '+')`;
+  return `CASE WHEN regexp_matches(${text}, ${lit(pattern(decimal))}) THEN TRY_CAST(${plain} AS DECIMAL(38, 10)) END`;
+}
+
+/** The date a YYYY-MM-DD text value holds, or NULL. */
+export function dateSQL(expr: string): string {
+  return `CASE WHEN regexp_matches(${expr}, '^[0-9]{4}-[0-9]{2}-[0-9]{2}$') THEN TRY_CAST(${expr} AS DATE) END`;
+}
+
+/** Writes a decimal expression back as text, without trailing zeros, using the chosen separator. */
+export function numberTextSQL(expr: string, decimal: Decimal): string {
+  const text = `CAST(${expr} AS VARCHAR)`;
+  const trimmed = `CASE WHEN contains(${text}, '.') THEN rtrim(rtrim(${text}, '0'), '.') ELSE ${text} END`;
+  return decimal === 'comma' ? `replace(${trimmed}, '.', ',')` : trimmed;
+}

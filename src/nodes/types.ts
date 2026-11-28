@@ -22,6 +22,12 @@ export interface NodeDef<K extends NodeKind> {
   kind: K;
   label: string;
   inputs: 0 | 1 | 2;
+  /** Zero for nodes that end a branch. */
+  outputs: 0 | 1;
+  /** Names what unparsedSQL counts, such as "unreadable dates". */
+  unreadable?: string;
+  /** Input columns the settings refer to, for reporting what a new file lacks. */
+  uses(config: Configs[K]): { port: number; column: string }[];
   defaults: Configs[K];
   validate(config: Configs[K], inputs: Relation[]): string | null;
   columns(config: Configs[K], inputs: Relation[]): string[];

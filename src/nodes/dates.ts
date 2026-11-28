@@ -26,6 +26,9 @@ export const dates: NodeDef<'dates'> = {
   kind: 'dates',
   label: 'Standardize dates',
   inputs: 1,
+  outputs: 1,
+  unreadable: 'unreadable dates',
+  uses: (config) => config.columns.map((column) => ({ port: 0, column })),
   defaults: { columns: [], order: 'dmy' },
   validate: (config, [input]) =>
     config.columns.length === 0 ? 'Choose at least one date column' : missingColumn(config.columns, input.columns),

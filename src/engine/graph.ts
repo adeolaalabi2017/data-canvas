@@ -27,7 +27,9 @@ export function connectionError(g: Graph, source: string, target: string, port: 
   const to = g.nodes.find((n) => n.id === target);
   if (!from || !to) return 'That node no longer exists';
   if (source === target) return 'A node cannot feed itself';
-  if (from.kind === 'output') return 'An output node has nothing to pass on';
+  if (registry[from.kind].outputs === 0) {
+    return from.kind === 'output' ? 'An output node has nothing to pass on' : 'A tile has nothing to pass on';
+  }
   if (port < 0 || port >= registry[to.kind].inputs) return 'That node has no such input';
   if (g.edges.some((e) => e.target === target && e.port === port)) return 'That input is already connected';
   if (reaches(g, target, source)) return 'That connection would create a loop';

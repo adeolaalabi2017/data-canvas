@@ -1,22 +1,20 @@
 import { ident, ROW_ID } from '../engine/sql';
+import { uniqueName } from './names';
 import { missingColumn } from './shared';
 import type { NodeDef, Relation } from './types';
 
-/** DuckDB compares identifiers ignoring case, so names must differ by more than case. */
 function rightNames(left: Relation, right: Relation): string[] {
   const taken = new Set([ROW_ID, ...left.columns].map((c) => c.toLowerCase()));
-  return right.columns.map((column) => {
-    let name = column;
-    for (let n = 1; taken.has(name.toLowerCase()); n++) name = `${column}_right${n > 1 ? n : ''}`;
-    taken.add(name.toLowerCase());
-    return name;
-  });
+  return right.columns.map((column) => uniqueName(column, taken, '_right'));
 }
 
 export const join: NodeDef<'join'> = {
   kind: 'join',
   label: 'Join',
   inputs: 2,
+  outputs: 1,
+  uses: (config) =>
+    [config.leftKey, config.rightKey].flatMap((column, port) => (column ? [{ port, column }] : [])),
   defaults: { type: 'inner', leftKey: '', rightKey: '' },
   validate: (config, [left, right]) =>
     !config.leftKey || !config.rightKey

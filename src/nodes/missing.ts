@@ -6,6 +6,8 @@ export const missing: NodeDef<'missing'> = {
   kind: 'missing',
   label: 'Missing values',
   inputs: 1,
+  outputs: 1,
+  uses: (config) => config.columns.map((column) => ({ port: 0, column })),
   defaults: { columns: [], mode: 'drop', fill: '' },
   validate: (config, [input]) =>
     missingColumn(config.columns, input.columns) ??

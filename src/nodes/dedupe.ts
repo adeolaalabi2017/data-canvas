@@ -6,6 +6,8 @@ export const dedupe: NodeDef<'dedupe'> = {
   kind: 'dedupe',
   label: 'Remove duplicates',
   inputs: 1,
+  outputs: 1,
+  uses: (config) => config.columns.map((column) => ({ port: 0, column })),
   defaults: { columns: [] },
   validate: (config, [input]) => missingColumn(config.columns, input.columns),
   columns: (_config, [input]) => input.columns,

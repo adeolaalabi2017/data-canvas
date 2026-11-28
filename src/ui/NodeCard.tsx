@@ -44,10 +44,10 @@ export function NodeCard({ id }: NodeProps) {
       ) : (
         <p className="node-rows">
           <strong>{rows === null ? '…' : rows.toLocaleString('en')}</strong> <span>rows</span>
-          {current && result!.unparsed > 0 && <span className="flag">{result!.unparsed} unreadable dates</span>}
+          {current && result!.unparsed > 0 && <span className="flag">{result!.unparsed} {def.unreadable}</span>}
         </p>
       )}
-      {node.kind !== 'output' && <Handle id="out" type="source" position={Position.Right} style={{ top: PORT_TOP }} aria-label="Output" />}
+      {def.outputs > 0 && <Handle id="out" type="source" position={Position.Right} style={{ top: PORT_TOP }} aria-label="Output" />}
     </div>
   );
 }

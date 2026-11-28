@@ -7,6 +7,8 @@ export const source: NodeDef<'source'> = {
   kind: 'source',
   label: 'CSV source',
   inputs: 0,
+  outputs: 1,
+  uses: () => [],
   defaults: { fileId: null, fileName: '', sample: null, columns: [] },
   validate: (config) => (config.fileId ? null : 'Choose a file'),
   columns: (config) => config.columns,
