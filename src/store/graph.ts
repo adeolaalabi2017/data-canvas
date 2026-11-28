@@ -1,0 +1,117 @@
+import { create } from 'zustand';
+import { connectionError, type Graph, type PipelineNode } from '../engine/graph';
+import { registry } from '../nodes/registry';
+import type { Configs, NodeKind } from '../nodes/types';
+
+export const STORAGE_KEY = 'data-canvas:v1';
+type Position = { x: number; y: number };
+
+export function exampleGraph(): Graph {
+  const wire = (source: string, target: string, port = 0) => ({ id: `${source}>${target}:${port}`, source, target, port });
+  return {
+    nodes: [
+      { id: 'orders', kind: 'source', position: { x: 0, y: 0 }, config: { fileId: 'sample_orders', fileName: 'orders.csv', sample: 'orders', columns: ['order_id', 'customer_id', 'email', 'order_date', 'product', 'quantity', 'amount'] } },
+      { id: 'customers', kind: 'source', position: { x: 520, y: 220 }, config: { fileId: 'sample_customers', fileName: 'customers.csv', sample: 'customers', columns: ['customer_id', 'name', 'city', 'segment'] } },
+      { id: 'dedupe', kind: 'dedupe', position: { x: 260, y: 0 }, config: { columns: [] } },
+      { id: 'missing', kind: 'missing', position: { x: 520, y: 0 }, config: { columns: ['email'], mode: 'drop', fill: '' } },
+      { id: 'dates', kind: 'dates', position: { x: 780, y: 0 }, config: { columns: ['order_date'], order: 'dmy' } },
+      { id: 'join', kind: 'join', position: { x: 1040, y: 100 }, config: { type: 'inner', leftKey: 'customer_id', rightKey: 'customer_id' } },
+      { id: 'output', kind: 'output', position: { x: 1300, y: 100 }, config: { fileName: 'clean_orders.csv' } },
+    ],
+    edges: [wire('orders', 'dedupe'), wire('dedupe', 'missing'), wire('missing', 'dates'), wire('dates', 'join'), wire('customers', 'join', 1), wire('join', 'output')],
+  };
+}
+
+/** Reads a saved graph, falling back to the example when it is unusable. */
+export function restore(raw: string | null): Graph {
+  try {
+    const saved = JSON.parse(raw!) as Graph;
+    const nodes = saved.nodes.map((n): PipelineNode => {
+      if (!Object.hasOwn(registry, n.kind) || typeof n.id !== 'string' || !Number.isFinite(n.position.x) || !Number.isFinite(n.position.y)) {
+        throw new Error('bad node');
+      }
+      const config = { ...registry[n.kind].defaults, ...n.config };
+      // User files live only in memory, so they must be chosen again.
+      if (n.kind === 'source' && !(config as Configs['source']).sample) (config as Configs['source']).fileId = null;
+      return { ...n, config } as PipelineNode;
+    });
+    // Replaying each wire drops any that would be invalid.
+    const edges = saved.edges.reduce<Graph['edges']>(
+      (kept, e) => (connectionError({ nodes, edges: kept }, e.source, e.target, e.port) ? kept : [...kept, e]),
+      [],
+    );
+    return { nodes, edges };
+  } catch {
+    return exampleGraph();
+  }
+}
+
+interface GraphState extends Graph {
+  selectedId: string | null;
+  addNode(kind: NodeKind, position: Position): string;
+  removeNode(id: string): void;
+  updateConfig<K extends NodeKind>(id: string, patch: Partial<Configs[K]>): void;
+  connect(source: string, target: string, port: number): string | null;
+  removeEdge(id: string): void;
+  move(id: string, position: Position): void;
+  select(id: string | null): void;
+  reset(): void;
+}
+
+const storage = () => (typeof localStorage === 'undefined' ? null : localStorage);
+const newId = (prefix: string) => `${prefix}_${Math.random().toString(36).slice(2, 10)}`;
+
+function initial(): Graph {
+  try {
+    return restore(storage()?.getItem(STORAGE_KEY) ?? null);
+  } catch {
+    return exampleGraph();
+  }
+}
+
+export const useGraph = create<GraphState>()((set, get) => ({
+  ...initial(),
+  selectedId: null,
+  addNode(kind, position) {
+    const id = newId(kind);
+    const config = structuredClone(registry[kind].defaults);
+    set((s) => ({ nodes: [...s.nodes, { id, kind, position, config } as PipelineNode], selectedId: id }));
+    return id;
+  },
+  removeNode(id) {
+    set((s) => ({
+      nodes: s.nodes.filter((n) => n.id !== id),
+      edges: s.edges.filter((e) => e.source !== id && e.target !== id),
+      selectedId: s.selectedId === id ? null : s.selectedId,
+    }));
+  },
+  updateConfig(id, patch) {
+    set((s) => ({ nodes: s.nodes.map((n) => (n.id === id ? ({ ...n, config: { ...n.config, ...patch } } as PipelineNode) : n)) }));
+  },
+  connect(source, target, port) {
+    const problem = connectionError(get(), source, target, port);
+    if (!problem) set((s) => ({ edges: [...s.edges, { id: newId('wire'), source, target, port }] }));
+    return problem;
+  },
+  removeEdge(id) {
+    set((s) => ({ edges: s.edges.filter((e) => e.id !== id) }));
+  },
+  move(id, position) {
+    set((s) => ({ nodes: s.nodes.map((n) => (n.id === id ? { ...n, position } : n)) }));
+  },
+  select(selectedId) {
+    set({ selectedId });
+  },
+  reset() {
+    set({ ...exampleGraph(), selectedId: null });
+  },
+}));
+
+useGraph.subscribe(({ nodes, edges }, before) => {
+  if (nodes === before.nodes && edges === before.edges) return;
+  try {
+    storage()?.setItem(STORAGE_KEY, JSON.stringify({ nodes, edges }));
+  } catch {
+    // Storage full or blocked: the canvas still works, it just will not survive a reload.
+  }
+});

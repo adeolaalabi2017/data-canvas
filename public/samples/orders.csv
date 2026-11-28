@@ -1,0 +1,1051 @@
+order_id,customer_id,email,order_date,product,quantity,amount
+O00001,C0007,o00001@example.com,2025-12-18,Smart meter,3,672.95
+O00002,C0042,o00002@example.com,08/02/2025,Smart meter,6,208.51
+O00003,C0100,o00003@example.com,2025-09-15,Smart meter,2,880.48
+O00004,C0112,o00004@example.com,27.11.25,Mounting kit,4,448.35
+O00005,C0083,o00005@example.com,2025-08-14,Inverter,3,669.79
+O00006,C0025,,2025-07-27,Cable set,7,42.41
+O00007,C0097,o00007@example.com,12/10/2025,Mounting kit,6,301.47
+O00008,C0082,o00008@example.com,TBC,Inverter,5,399.28
+O00009,C0015,o00009@example.com,27.11.25,Mounting kit,8,336.19
+O00010,C0183,o00010@example.com,12 Jun 2025,Smart meter,3,575.42
+O00011,C0110,o00011@example.com,05.01.25,Mounting kit,4,528.34
+O00012,C0080,o00012@example.com,13 Jun 2025,Solar panel,8,657.42
+O00013,C9012,o00013@example.com,01.12.25,Cable set,4,263.52
+O00014,C0112,o00014@example.com,18/02/2025,Battery pack,3,359.00
+O00015,C0181,o00015@example.com,15 Jun 2025,Mounting kit,4,759.05
+O00016,C0044,o00016@example.com,1 Feb 2025,Mounting kit,5,388.55
+O00017,C0013,o00017@example.com,18 Apr 2025,Inverter,3,386.78
+O00018,C0081,o00018@example.com,27 Jan 2025,Inverter,8,545.16
+O00019,C0120,o00019@example.com,2025-11-27,Battery pack,9,53.19
+O00020,C0042,o00020@example.com,08.01.25,Inverter,7,448.24
+O00021,C0072,o00021@example.com,08/01/2025,Battery pack,7,339.92
+O00022,C0169,o00022@example.com,8 Dec 2025,Mounting kit,5,436.02
+O00023,C0199,o00023@example.com,2025-10-03,Cable set,4,453.16
+O00024,C0108,o00024@example.com,2025-04-06,Inverter,9,563.97
+O00025,C0156,o00025@example.com,18.08.25,Battery pack,5,812.51
+O00026,C0101,o00026@example.com,2025-12-13,Battery pack,7,876.13
+O00027,C0127,o00027@example.com,2025-11-07,Inverter,2,433.36
+O00028,C0114,o00028@example.com,22/11/2025,Smart meter,8,137.42
+O00029,C0166,o00029@example.com,16 Nov 2025,Cable set,4,305.09
+O00030,C0024,o00030@example.com,14/02/2025,Battery pack,6,119.13
+O00031,C0100,o00031@example.com,20/07/2025,Inverter,4,201.18
+O00032,C0196,o00032@example.com,03.07.25,Battery pack,2,142.40
+O00033,C0003,o00033@example.com,2025-09-28,Mounting kit,6,792.37
+O00034,C0106,o00034@example.com,16 Jul 2025,Smart meter,8,620.00
+O00035,C0027,o00035@example.com,2025-03-13,Solar panel,8,583.66
+O00036,C0118,o00036@example.com,2025-07-27,Smart meter,9,110.28
+O00037,C0200,o00037@example.com,13 Nov 2025,Battery pack,8,77.36
+O00038,C0107,o00038@example.com,2025-08-28,Smart meter,1,624.10
+O00039,C0093,,2025-11-05,Mounting kit,6,450.57
+O00040,C0150,o00040@example.com,19 Jun 2025,Cable set,3,640.42
+O00004,C0112,o00004@example.com,27.11.25,Mounting kit,4,448.35
+O00041,C0158,o00041@example.com,09/11/2025,Inverter,2,302.53
+O00042,C0131,o00042@example.com,13/03/2025,Smart meter,4,404.22
+O00043,C0185,o00043@example.com,17/06/2025,Cable set,4,690.31
+O00044,C0046,o00044@example.com,20/04/2025,Mounting kit,9,36.72
+O00045,C0177,o00045@example.com,25 Jan 2025,Cable set,5,704.37
+O00046,C0087,o00046@example.com,21.08.25,Battery pack,9,416.99
+O00047,C0181,o00047@example.com,19.01.25,Smart meter,6,94.67
+O00048,C0137,o00048@example.com,2025-05-22,Smart meter,8,291.63
+O00049,C0068,o00049@example.com,01/07/2025,Battery pack,5,117.56
+O00050,C0193,o00050@example.com,09.03.25,Solar panel,1,549.73
+O00051,C0121,o00051@example.com,17.07.25,Battery pack,8,408.95
+O00052,C0001,o00052@example.com,2025-05-12,Smart meter,2,898.77
+O00053,C0022,o00053@example.com,21 Jul 2025,Battery pack,6,635.02
+O00054,C0114,o00054@example.com,01/09/2025,Mounting kit,5,169.26
+O00055,C0155,o00055@example.com,2025-02-26,Mounting kit,5,183.47
+O00056,C0049,o00056@example.com,2025-06-28,Smart meter,7,555.57
+O00057,C0026,o00057@example.com,2025-06-10,Inverter,8,529.99
+O00058,C0197,o00058@example.com,06/08/2025,Solar panel,5,663.58
+O00059,C0193,o00059@example.com,07/03/2025,Mounting kit,3,402.88
+O00023,C0199,o00023@example.com,2025-10-03,Cable set,4,453.16
+O00060,C0189,o00060@example.com,22.07.25,Inverter,2,636.95
+O00061,C0013,o00061@example.com,23 Aug 2025,Smart meter,5,846.58
+O00062,C0081,o00062@example.com,25/06/2025,Battery pack,1,67.98
+O00063,C0053,o00063@example.com,11 Feb 2025,Inverter,7,209.40
+O00064,C0191,o00064@example.com,19/11/2025,Battery pack,7,141.60
+O00065,C0126,o00065@example.com,04/10/2025,Smart meter,4,124.82
+O00066,C0047,o00066@example.com,05.02.25,Smart meter,8,386.61
+O00067,C0129,o00067@example.com,12.02.25,Smart meter,7,856.35
+O00068,C0027,o00068@example.com,18 Jun 2025,Smart meter,7,191.71
+O00069,C0176,o00069@example.com,24.09.25,Mounting kit,4,346.66
+O00070,C0093,o00070@example.com,01/08/2025,Mounting kit,9,40.92
+O00071,C0075,o00071@example.com,23.09.25,Solar panel,9,168.11
+O00072,C0102,,14.03.25,Inverter,5,307.84
+O00073,C0192,o00073@example.com,03/12/2025,Cable set,2,769.04
+O00074,C0179,o00074@example.com,20 Feb 2025,Mounting kit,5,416.10
+O00075,C0030,o00075@example.com,2025-12-28,Battery pack,5,482.85
+O00076,C0159,o00076@example.com,2025-05-15,Mounting kit,8,579.80
+O00077,C0034,o00077@example.com,15 Apr 2025,Inverter,8,530.29
+O00078,C0155,o00078@example.com,27 Dec 2025,Smart meter,3,256.78
+O00042,C0131,o00042@example.com,13/03/2025,Smart meter,4,404.22
+O00079,C0173,o00079@example.com,09/11/2025,Smart meter,9,474.25
+O00080,C0071,o00080@example.com,05/09/2025,Mounting kit,1,315.06
+O00081,C0060,o00081@example.com,18 Jun 2025,Inverter,1,336.20
+O00082,C0096,o00082@example.com,14/05/2025,Smart meter,9,283.42
+O00083,C0038,o00083@example.com,2 Sep 2025,Battery pack,8,428.39
+O00084,C0191,o00084@example.com,2025-06-07,Solar panel,6,685.73
+O00085,C0128,o00085@example.com,19 May 2025,Battery pack,3,791.91
+O00086,C0063,o00086@example.com,05/05/2025,Mounting kit,4,140.30
+O00087,C0088,o00087@example.com,3 Nov 2025,Battery pack,6,612.24
+O00088,C0038,o00088@example.com,??,Smart meter,7,291.05
+O00089,C0059,o00089@example.com,2025-11-04,Mounting kit,5,541.09
+O00090,C0041,o00090@example.com,20 Oct 2025,Inverter,9,267.82
+O00091,C0093,o00091@example.com,16/08/2025,Battery pack,8,798.46
+O00092,C0182,o00092@example.com,23 Dec 2025,Cable set,2,241.79
+O00093,C0188,o00093@example.com,03/12/2025,Battery pack,4,274.25
+O00094,C0043,o00094@example.com,24 Sep 2025,Solar panel,3,723.90
+O00095,C0145,o00095@example.com,01/11/2025,Smart meter,1,673.47
+O00096,C0148,o00096@example.com,20/07/2025,Battery pack,8,681.58
+O00097,C0008,o00097@example.com,23/05/2025,Inverter,2,639.58
+O00061,C0013,o00061@example.com,23 Aug 2025,Smart meter,5,846.58
+O00098,C0048,o00098@example.com,17.06.25,Battery pack,7,27.98
+O00099,C0171,o00099@example.com,27 Dec 2025,Cable set,1,37.39
+O00100,C0124,o00100@example.com,25 Mar 2025,Cable set,5,892.18
+O00101,C0023,o00101@example.com,12 Sep 2025,Solar panel,2,634.42
+O00102,C0158,o00102@example.com,2025-08-01,Battery pack,4,172.66
+O00103,C0020,o00103@example.com,2025-12-05,Smart meter,5,372.97
+O00104,C0046,o00104@example.com,19 Feb 2025,Smart meter,1,190.26
+O00105,C0039,,03.01.25,Smart meter,4,37.63
+O00106,C0020,o00106@example.com,20 Apr 2025,Solar panel,3,691.61
+O00107,C0044,o00107@example.com,1 Oct 2025,Battery pack,8,358.66
+O00108,C0094,o00108@example.com,2025-11-14,Smart meter,2,223.97
+O00109,C0105,o00109@example.com,01/12/2025,Battery pack,4,244.98
+O00110,C0130,o00110@example.com,28 Aug 2025,Battery pack,5,583.64
+O00111,C0033,o00111@example.com,23.01.25,Smart meter,8,107.68
+O00112,C0131,o00112@example.com,2025-08-24,Solar panel,3,526.12
+O00113,C0166,o00113@example.com,15 Nov 2025,Inverter,3,69.64
+O00114,C0154,o00114@example.com,01.10.25,Cable set,6,553.92
+O00115,C0151,o00115@example.com,06/12/2025,Cable set,3,695.04
+O00116,C0008,o00116@example.com,17 Dec 2025,Cable set,6,619.96
+O00080,C0071,o00080@example.com,05/09/2025,Mounting kit,1,315.06
+O00117,C0014,o00117@example.com,2025-12-06,Smart meter,6,628.65
+O00118,C0021,o00118@example.com,28.09.25,Battery pack,7,58.51
+O00119,C0170,o00119@example.com,14 Jul 2025,Cable set,1,883.97
+O00120,C0122,o00120@example.com,25.02.25,Cable set,1,194.06
+O00121,C0157,o00121@example.com,2025-06-08,Smart meter,7,217.01
+O00122,C0021,o00122@example.com,11.11.25,Inverter,8,578.55
+O00123,C0143,o00123@example.com,12 Dec 2025,Smart meter,7,222.78
+O00124,C0066,o00124@example.com,2025-06-06,Mounting kit,9,522.34
+O00125,C0063,o00125@example.com,2025-12-15,Mounting kit,3,770.26
+O00126,C0139,o00126@example.com,14.02.25,Inverter,4,370.27
+O00127,C0125,o00127@example.com,2025-07-14,Smart meter,1,303.62
+O00128,C0049,o00128@example.com,05.02.25,Smart meter,1,845.64
+O00129,C0126,o00129@example.com,21 Sep 2025,Mounting kit,1,217.10
+O00130,C0158,o00130@example.com,16/09/2025,Battery pack,7,477.10
+O00131,C0178,o00131@example.com,2025-04-06,Solar panel,6,594.24
+O00132,C0025,o00132@example.com,10 Feb 2025,Mounting kit,4,370.98
+O00133,C9132,o00133@example.com,08/09/2025,Battery pack,2,778.44
+O00134,C0087,o00134@example.com,22/11/2025,Battery pack,8,578.76
+O00135,C0049,o00135@example.com,21.08.25,Smart meter,7,116.20
+O00099,C0171,o00099@example.com,27 Dec 2025,Cable set,1,37.39
+O00136,C0082,o00136@example.com,14.12.25,Mounting kit,2,179.01
+O00137,C0084,o00137@example.com,2025-11-01,Solar panel,3,732.60
+O00138,C0017,,2025-02-08,Solar panel,1,147.29
+O00139,C0085,o00139@example.com,04/07/2025,Inverter,3,48.21
+O00140,C0007,o00140@example.com,17.03.25,Smart meter,7,497.20
+O00141,C0118,o00141@example.com,2025-09-07,Cable set,3,279.12
+O00142,C0183,o00142@example.com,13.08.25,Battery pack,8,809.37
+O00143,C0197,o00143@example.com,26/01/2025,Cable set,7,576.73
+O00144,C0036,o00144@example.com,3 Nov 2025,Solar panel,5,768.94
+O00145,C0091,o00145@example.com,12 May 2025,Battery pack,7,170.68
+O00146,C0005,o00146@example.com,02/06/2025,Smart meter,9,445.05
+O00147,C0003,o00147@example.com,04.09.25,Battery pack,4,626.64
+O00148,C0186,o00148@example.com,11 Feb 2025,Cable set,7,879.28
+O00149,C0156,o00149@example.com,19 Mar 2025,Battery pack,8,666.56
+O00150,C0192,o00150@example.com,2025-04-20,Inverter,2,852.04
+O00151,C0063,o00151@example.com,20.01.25,Cable set,5,780.36
+O00152,C0091,o00152@example.com,23.01.25,Battery pack,3,405.61
+O00153,C0141,o00153@example.com,17 Nov 2025,Inverter,2,140.44
+O00154,C0146,o00154@example.com,19.02.25,Solar panel,5,215.67
+O00118,C0021,o00118@example.com,28.09.25,Battery pack,7,58.51
+O00155,C0021,o00155@example.com,25 Jul 2025,Mounting kit,1,127.69
+O00156,C0150,o00156@example.com,20.10.25,Solar panel,1,654.52
+O00157,C0139,o00157@example.com,2025-04-01,Battery pack,5,866.47
+O00158,C0061,o00158@example.com,13.08.25,Cable set,5,653.00
+O00159,C0060,o00159@example.com,19.12.25,Solar panel,7,479.71
+O00160,C0091,o00160@example.com,27 Nov 2025,Inverter,9,41.13
+O00161,C0052,o00161@example.com,2025-06-05,Cable set,7,850.03
+O00162,C0096,o00162@example.com,2025-08-06,Solar panel,8,402.59
+O00163,C0107,o00163@example.com,2 Mar 2025,Solar panel,6,882.96
+O00164,C0044,o00164@example.com,2025-08-09,Mounting kit,1,892.05
+O00165,C0144,o00165@example.com,20/02/2025,Mounting kit,7,69.30
+O00166,C0184,o00166@example.com,05/12/2025,Smart meter,7,291.05
+O00167,C0079,o00167@example.com,10 Jun 2025,Battery pack,9,789.98
+O00168,C0009,o00168@example.com,TBC,Solar panel,2,756.86
+O00169,C0040,o00169@example.com,12 May 2025,Mounting kit,5,202.81
+O00170,C0192,o00170@example.com,20.08.25,Smart meter,7,470.97
+O00171,C0122,,24/11/2025,Cable set,6,133.85
+O00172,C0137,o00172@example.com,2025-09-23,Smart meter,6,373.66
+O00173,C0163,o00173@example.com,06/02/2025,Mounting kit,1,876.52
+O00137,C0084,o00137@example.com,2025-11-01,Solar panel,3,732.60
+O00174,C0037,o00174@example.com,2025-05-28,Mounting kit,3,288.49
+O00175,C0168,o00175@example.com,2025-06-23,Inverter,4,244.99
+O00176,C0047,o00176@example.com,11 Dec 2025,Smart meter,7,24.07
+O00177,C0011,o00177@example.com,25.10.25,Inverter,7,837.84
+O00178,C0184,o00178@example.com,28 Oct 2025,Mounting kit,4,362.07
+O00179,C0075,o00179@example.com,22/08/2025,Mounting kit,2,665.22
+O00180,C0083,o00180@example.com,22.05.25,Smart meter,2,450.00
+O00181,C0156,o00181@example.com,18 Apr 2025,Mounting kit,9,440.97
+O00182,C0036,o00182@example.com,2025-07-15,Mounting kit,3,388.01
+O00183,C0077,o00183@example.com,2025-07-12,Mounting kit,9,346.65
+O00184,C0103,o00184@example.com,2025-01-04,Cable set,8,797.78
+O00185,C0110,o00185@example.com,20/12/2025,Mounting kit,4,431.24
+O00186,C0091,o00186@example.com,24/11/2025,Battery pack,1,801.23
+O00187,C0149,o00187@example.com,11 Feb 2025,Mounting kit,5,871.59
+O00188,C0014,o00188@example.com,20 Aug 2025,Inverter,3,492.04
+O00189,C0121,o00189@example.com,2025-10-08,Solar panel,1,556.50
+O00190,C0148,o00190@example.com,23 Jul 2025,Battery pack,9,68.96
+O00191,C0145,o00191@example.com,2025-05-03,Smart meter,7,629.99
+O00192,C0032,o00192@example.com,2025-01-02,Solar panel,5,250.92
+O00156,C0150,o00156@example.com,20.10.25,Solar panel,1,654.52
+O00193,C0035,o00193@example.com,28/02/2025,Mounting kit,4,568.44
+O00194,C0027,o00194@example.com,2025-04-03,Cable set,6,386.71
+O00195,C0190,o00195@example.com,2025-06-13,Battery pack,3,69.98
+O00196,C0004,o00196@example.com,25 Apr 2025,Smart meter,2,579.16
+O00197,C0195,o00197@example.com,27.08.25,Inverter,3,135.15
+O00198,C0143,o00198@example.com,18.02.25,Smart meter,5,422.46
+O00199,C0191,o00199@example.com,11.12.25,Cable set,2,572.65
+O00200,C0167,o00200@example.com,2025-06-25,Battery pack,3,695.09
+O00201,C0173,o00201@example.com,14.03.25,Cable set,7,565.96
+O00202,C0172,o00202@example.com,10.04.25,Smart meter,9,615.52
+O00203,C0042,o00203@example.com,21 Feb 2025,Solar panel,2,842.44
+O00204,C0183,,11/04/2025,Solar panel,6,187.91
+O00205,C0048,o00205@example.com,23 Mar 2025,Cable set,9,30.13
+O00206,C0044,o00206@example.com,09.02.25,Cable set,5,116.25
+O00207,C0096,o00207@example.com,2025-05-20,Cable set,5,204.26
+O00208,C0139,o00208@example.com,17.12.25,Solar panel,6,641.38
+O00209,C0112,o00209@example.com,19.05.25,Inverter,8,570.31
+O00210,C0191,o00210@example.com,17/05/2025,Solar panel,8,752.89
+O00211,C0174,o00211@example.com,3 Apr 2025,Battery pack,7,818.72
+O00175,C0168,o00175@example.com,2025-06-23,Inverter,4,244.99
+O00212,C0038,o00212@example.com,13/08/2025,Smart meter,1,280.33
+O00213,C0001,o00213@example.com,10.12.25,Inverter,1,552.25
+O00214,C0187,o00214@example.com,20 Apr 2025,Smart meter,8,191.71
+O00215,C0185,o00215@example.com,2 Nov 2025,Solar panel,6,166.60
+O00216,C0166,o00216@example.com,2025-09-02,Mounting kit,8,436.10
+O00217,C0067,o00217@example.com,28.02.25,Battery pack,8,91.92
+O00218,C0022,o00218@example.com,22.06.25,Inverter,8,676.85
+O00219,C0121,o00219@example.com,17/03/2025,Cable set,2,573.90
+O00220,C0180,o00220@example.com,13/03/2025,Solar panel,6,607.23
+O00221,C0055,o00221@example.com,16.08.25,Cable set,7,581.27
+O00222,C0031,o00222@example.com,2025-11-12,Battery pack,8,115.92
+O00223,C0022,o00223@example.com,23 Oct 2025,Battery pack,6,288.72
+O00224,C0188,o00224@example.com,2025-05-07,Solar panel,3,471.62
+O00225,C0018,o00225@example.com,2025-07-12,Mounting kit,2,773.99
+O00226,C0022,o00226@example.com,11.09.25,Smart meter,8,257.77
+O00227,C0139,o00227@example.com,5 Apr 2025,Smart meter,2,361.08
+O00228,C0166,o00228@example.com,11.04.25,Mounting kit,4,146.45
+O00229,C0035,o00229@example.com,07/09/2025,Smart meter,9,32.35
+O00230,C0140,o00230@example.com,28/12/2025,Cable set,7,48.64
+O00194,C0027,o00194@example.com,2025-04-03,Cable set,6,386.71
+O00231,C0023,o00231@example.com,05.11.25,Smart meter,7,197.15
+O00232,C0084,o00232@example.com,27/07/2025,Cable set,9,772.10
+O00233,C0157,o00233@example.com,09/03/2025,Battery pack,5,196.48
+O00234,C0081,o00234@example.com,2025-10-08,Inverter,9,552.84
+O00235,C0064,o00235@example.com,13 Mar 2025,Smart meter,4,638.99
+O00236,C0193,o00236@example.com,21 Oct 2025,Smart meter,8,676.19
+O00237,C0049,,2025-01-01,Inverter,7,397.42
+O00238,C0126,o00238@example.com,27.11.25,Mounting kit,6,524.39
+O00239,C0076,o00239@example.com,12/07/2025,Solar panel,2,201.04
+O00240,C0136,o00240@example.com,03/05/2025,Battery pack,9,194.30
+O00241,C0053,o00241@example.com,19 May 2025,Inverter,6,474.94
+O00242,C0089,o00242@example.com,11 Dec 2025,Inverter,2,655.66
+O00243,C0197,o00243@example.com,2025-10-06,Smart meter,3,234.72
+O00244,C0042,o00244@example.com,2025-06-12,Smart meter,4,283.23
+O00245,C0050,o00245@example.com,2025-10-07,Smart meter,8,721.64
+O00246,C0151,o00246@example.com,13/01/2025,Cable set,3,429.46
+O00247,C0172,o00247@example.com,2025-11-05,Smart meter,6,692.30
+O00248,C0004,o00248@example.com,??,Mounting kit,6,482.54
+O00249,C0052,o00249@example.com,14 Jun 2025,Smart meter,9,535.94
+O00213,C0001,o00213@example.com,10.12.25,Inverter,1,552.25
+O00250,C0157,o00250@example.com,28.07.25,Solar panel,8,383.59
+O00251,C0128,o00251@example.com,02.09.25,Cable set,1,523.19
+O00252,C0010,o00252@example.com,26/05/2025,Solar panel,6,522.78
+O00253,C9252,o00253@example.com,11 Jan 2025,Solar panel,8,454.77
+O00254,C0196,o00254@example.com,08/11/2025,Cable set,2,313.95
+O00255,C0054,o00255@example.com,05.01.25,Solar panel,2,60.74
+O00256,C0112,o00256@example.com,19 Feb 2025,Battery pack,3,503.58
+O00257,C0026,o00257@example.com,2025-01-26,Smart meter,4,698.54
+O00258,C0117,o00258@example.com,2025-01-19,Cable set,6,882.96
+O00259,C0149,o00259@example.com,2025-09-19,Mounting kit,9,70.38
+O00260,C0024,o00260@example.com,2025-02-19,Inverter,9,254.08
+O00261,C0078,o00261@example.com,16/01/2025,Solar panel,8,377.55
+O00262,C0088,o00262@example.com,19 Jun 2025,Battery pack,3,478.78
+O00263,C0079,o00263@example.com,2025-08-01,Smart meter,6,804.29
+O00264,C0126,o00264@example.com,20 Sep 2025,Cable set,2,44.17
+O00265,C0150,o00265@example.com,24.04.25,Inverter,6,553.05
+O00266,C0071,o00266@example.com,02.12.25,Solar panel,5,512.30
+O00267,C0151,o00267@example.com,21/04/2025,Inverter,4,879.93
+O00268,C0099,o00268@example.com,13.06.25,Mounting kit,1,759.03
+O00232,C0084,o00232@example.com,27/07/2025,Cable set,9,772.10
+O00269,C0149,o00269@example.com,20/05/2025,Solar panel,5,723.16
+O00270,C0096,,13/03/2025,Mounting kit,6,877.74
+O00271,C0081,o00271@example.com,25 Feb 2025,Inverter,6,74.09
+O00272,C0055,o00272@example.com,04.02.25,Battery pack,5,520.08
+O00273,C0038,o00273@example.com,24 Aug 2025,Solar panel,5,405.09
+O00274,C0128,o00274@example.com,6 Feb 2025,Mounting kit,4,83.17
+O00275,C0170,o00275@example.com,2025-11-16,Mounting kit,1,396.83
+O00276,C0018,o00276@example.com,3 Aug 2025,Solar panel,4,785.15
+O00277,C0019,o00277@example.com,27.08.25,Battery pack,2,893.61
+O00278,C0078,o00278@example.com,26/08/2025,Cable set,8,194.52
+O00279,C0064,o00279@example.com,20.08.25,Cable set,8,734.70
+O00280,C0038,o00280@example.com,13.01.25,Inverter,3,287.75
+O00281,C0104,o00281@example.com,2025-01-22,Solar panel,8,416.91
+O00282,C0181,o00282@example.com,2025-02-11,Mounting kit,8,739.04
+O00283,C0019,o00283@example.com,16 Jun 2025,Battery pack,2,394.56
+O00284,C0160,o00284@example.com,2025-02-09,Inverter,1,231.48
+O00285,C0151,o00285@example.com,04.08.25,Mounting kit,5,771.13
+O00286,C0004,o00286@example.com,2025-04-05,Inverter,6,254.75
+O00287,C0094,o00287@example.com,12.11.25,Inverter,3,699.19
+O00251,C0128,o00251@example.com,02.09.25,Cable set,1,523.19
+O00288,C0153,o00288@example.com,2025-07-28,Battery pack,3,375.92
+O00289,C0075,o00289@example.com,20 May 2025,Inverter,2,614.82
+O00290,C0179,o00290@example.com,28.02.25,Cable set,2,631.93
+O00291,C0100,o00291@example.com,2025-09-04,Battery pack,5,165.87
+O00292,C0109,o00292@example.com,20.05.25,Mounting kit,8,190.35
+O00293,C0027,o00293@example.com,4 Apr 2025,Smart meter,3,104.58
+O00294,C0035,o00294@example.com,2025-07-28,Mounting kit,1,813.00
+O00295,C0008,o00295@example.com,01.05.25,Smart meter,4,139.38
+O00296,C0121,o00296@example.com,12/06/2025,Mounting kit,4,111.36
+O00297,C0136,o00297@example.com,13/09/2025,Solar panel,7,413.10
+O00298,C0134,o00298@example.com,2025-07-21,Cable set,5,76.98
+O00299,C0171,o00299@example.com,2025-06-20,Solar panel,1,130.41
+O00300,C0048,o00300@example.com,27 Apr 2025,Solar panel,8,800.70
+O00301,C0108,o00301@example.com,2025-04-02,Cable set,1,370.88
+O00302,C0162,o00302@example.com,2025-06-14,Battery pack,7,554.85
+O00303,C0138,,7 Nov 2025,Mounting kit,8,170.92
+O00304,C0078,o00304@example.com,10.05.25,Mounting kit,5,279.70
+O00305,C0194,o00305@example.com,7 Mar 2025,Inverter,2,612.88
+O00306,C0097,o00306@example.com,24 Oct 2025,Inverter,5,601.96
+O00289,C0075,o00289@example.com,20 May 2025,Inverter,2,614.82
+O00307,C0126,o00307@example.com,2025-06-18,Battery pack,1,437.39
+O00308,C0005,o00308@example.com,8 Dec 2025,Cable set,1,476.30
+O00309,C0099,o00309@example.com,25.01.25,Mounting kit,8,311.37
+O00310,C0010,o00310@example.com,03.07.25,Inverter,5,793.88
+O00311,C0039,o00311@example.com,8 Feb 2025,Inverter,8,53.49
+O00312,C0006,o00312@example.com,25 May 2025,Cable set,1,621.19
+O00313,C0056,o00313@example.com,19 Feb 2025,Solar panel,1,836.10
+O00314,C0094,o00314@example.com,16/05/2025,Smart meter,4,531.79
+O00315,C0179,o00315@example.com,05.02.25,Mounting kit,9,723.24
+O00316,C0169,o00316@example.com,18 Mar 2025,Mounting kit,3,29.08
+O00317,C0134,o00317@example.com,2025-04-10,Inverter,6,103.27
+O00318,C0008,o00318@example.com,02/08/2025,Mounting kit,2,423.75
+O00319,C0044,o00319@example.com,03.08.25,Cable set,6,825.96
+O00320,C0027,o00320@example.com,13/07/2025,Inverter,9,461.50
+O00321,C0110,o00321@example.com,3 Mar 2025,Inverter,3,314.34
+O00322,C0019,o00322@example.com,12.09.25,Battery pack,6,308.10
+O00323,C0074,o00323@example.com,23/10/2025,Solar panel,4,144.28
+O00324,C0067,o00324@example.com,16.01.25,Battery pack,5,247.36
+O00325,C0063,o00325@example.com,05.06.25,Solar panel,2,86.05
+O00308,C0005,o00308@example.com,8 Dec 2025,Cable set,1,476.30
+O00326,C0117,o00326@example.com,2025-04-25,Inverter,4,605.19
+O00327,C0018,o00327@example.com,25 Sep 2025,Battery pack,8,416.49
+O00328,C0021,o00328@example.com,??,Battery pack,8,192.90
+O00329,C0135,o00329@example.com,15 Oct 2025,Solar panel,3,599.58
+O00330,C0160,o00330@example.com,17 Nov 2025,Solar panel,9,858.46
+O00331,C0151,o00331@example.com,18/07/2025,Mounting kit,4,333.08
+O00332,C0042,o00332@example.com,2025-10-09,Battery pack,9,556.57
+O00333,C0116,o00333@example.com,04/11/2025,Cable set,2,767.18
+O00334,C0012,o00334@example.com,25 Mar 2025,Solar panel,8,730.48
+O00335,C0084,o00335@example.com,5 Oct 2025,Smart meter,5,889.73
+O00336,C0010,,09.07.25,Mounting kit,3,839.83
+O00337,C0198,o00337@example.com,02.01.25,Smart meter,9,37.05
+O00338,C0191,o00338@example.com,18 Mar 2025,Inverter,1,759.90
+O00339,C0094,o00339@example.com,26/05/2025,Solar panel,7,833.96
+O00340,C0175,o00340@example.com,26.03.25,Inverter,9,338.64
+O00341,C0147,o00341@example.com,10.09.25,Mounting kit,2,390.48
+O00342,C0154,o00342@example.com,08/07/2025,Mounting kit,5,164.23
+O00343,C0093,o00343@example.com,2025-07-19,Mounting kit,3,210.79
+O00344,C0047,o00344@example.com,20 Jul 2025,Inverter,6,752.62
+O00327,C0018,o00327@example.com,25 Sep 2025,Battery pack,8,416.49
+O00345,C0167,o00345@example.com,23/07/2025,Smart meter,7,886.89
+O00346,C0200,o00346@example.com,2025-03-15,Mounting kit,3,689.48
+O00347,C0019,o00347@example.com,24 Sep 2025,Inverter,1,326.01
+O00348,C0150,o00348@example.com,11 Jan 2025,Battery pack,1,549.06
+O00349,C0057,o00349@example.com,22/05/2025,Battery pack,3,134.02
+O00350,C0032,o00350@example.com,7 Oct 2025,Cable set,5,778.59
+O00351,C0125,o00351@example.com,08/10/2025,Cable set,5,660.09
+O00352,C0152,o00352@example.com,2025-11-26,Cable set,6,496.12
+O00353,C0197,o00353@example.com,2025-04-10,Battery pack,9,677.12
+O00354,C0102,o00354@example.com,23.07.25,Cable set,5,737.27
+O00355,C0038,o00355@example.com,17.04.25,Solar panel,7,581.75
+O00356,C0110,o00356@example.com,14/01/2025,Battery pack,9,496.64
+O00357,C0200,o00357@example.com,2025-12-21,Smart meter,5,883.42
+O00358,C0021,o00358@example.com,09.02.25,Solar panel,8,898.59
+O00359,C0033,o00359@example.com,04/10/2025,Battery pack,4,787.32
+O00360,C0034,o00360@example.com,2025-02-14,Smart meter,7,633.74
+O00361,C0105,o00361@example.com,05.04.25,Cable set,6,598.02
+O00362,C0147,o00362@example.com,27/04/2025,Cable set,2,527.39
+O00363,C0047,o00363@example.com,20.02.25,Inverter,6,492.28
+O00346,C0200,o00346@example.com,2025-03-15,Mounting kit,3,689.48
+O00364,C0013,o00364@example.com,15 Nov 2025,Cable set,7,199.43
+O00365,C0064,o00365@example.com,15 Jan 2025,Mounting kit,9,427.59
+O00366,C0139,o00366@example.com,14.01.25,Cable set,8,145.93
+O00367,C0185,o00367@example.com,04.09.25,Battery pack,6,701.12
+O00368,C0199,o00368@example.com,2025-12-17,Solar panel,7,137.58
+O00369,C0079,,05.03.25,Solar panel,5,247.95
+O00370,C0070,o00370@example.com,24/08/2025,Inverter,5,501.93
+O00371,C0128,o00371@example.com,28 Oct 2025,Inverter,8,341.80
+O00372,C0198,o00372@example.com,13 Mar 2025,Inverter,8,472.38
+O00373,C9372,o00373@example.com,20.07.25,Inverter,5,30.85
+O00374,C0109,o00374@example.com,2025-09-03,Solar panel,1,552.29
+O00375,C0115,o00375@example.com,13.09.25,Mounting kit,1,302.82
+O00376,C0197,o00376@example.com,2025-11-14,Battery pack,6,801.66
+O00377,C0010,o00377@example.com,11 May 2025,Inverter,1,825.62
+O00378,C0100,o00378@example.com,25.04.25,Smart meter,2,409.22
+O00379,C0080,o00379@example.com,13.01.25,Mounting kit,3,728.75
+O00380,C0126,o00380@example.com,27/10/2025,Smart meter,7,144.69
+O00381,C0058,o00381@example.com,2025-05-21,Smart meter,8,240.21
+O00382,C0162,o00382@example.com,17/06/2025,Mounting kit,9,816.89
+O00365,C0064,o00365@example.com,15 Jan 2025,Mounting kit,9,427.59
+O00383,C0157,o00383@example.com,18/06/2025,Battery pack,6,95.71
+O00384,C0171,o00384@example.com,3 Dec 2025,Mounting kit,9,82.57
+O00385,C0149,o00385@example.com,14 Jun 2025,Battery pack,8,222.80
+O00386,C0178,o00386@example.com,2025-03-22,Cable set,9,744.41
+O00387,C0035,o00387@example.com,07/06/2025,Cable set,1,60.50
+O00388,C0164,o00388@example.com,17 Aug 2025,Smart meter,5,750.67
+O00389,C0114,o00389@example.com,03.09.25,Inverter,9,796.35
+O00390,C0087,o00390@example.com,14.06.25,Solar panel,9,807.72
+O00391,C0057,o00391@example.com,16 May 2025,Mounting kit,8,676.85
+O00392,C0102,o00392@example.com,06/12/2025,Solar panel,3,280.37
+O00393,C0126,o00393@example.com,4 Jul 2025,Cable set,8,889.69
+O00394,C0092,o00394@example.com,25.10.25,Solar panel,8,139.59
+O00395,C0050,o00395@example.com,2025-05-03,Battery pack,6,842.06
+O00396,C0058,o00396@example.com,2025-11-05,Cable set,6,457.57
+O00397,C0020,o00397@example.com,01/05/2025,Inverter,4,802.39
+O00398,C0058,o00398@example.com,12 Mar 2025,Cable set,6,80.68
+O00399,C0089,o00399@example.com,28/06/2025,Battery pack,2,590.41
+O00400,C0097,o00400@example.com,2025-10-27,Solar panel,4,247.71
+O00401,C0115,o00401@example.com,3 Aug 2025,Mounting kit,1,844.56
+O00384,C0171,o00384@example.com,3 Dec 2025,Mounting kit,9,82.57
+O00402,C0196,,1 Mar 2025,Inverter,9,157.54
+O00403,C0033,o00403@example.com,02.10.25,Smart meter,6,764.60
+O00404,C0144,o00404@example.com,04/11/2025,Cable set,4,163.42
+O00405,C0109,o00405@example.com,08.01.25,Smart meter,4,592.74
+O00406,C0013,o00406@example.com,27 Apr 2025,Battery pack,6,194.08
+O00407,C0137,o00407@example.com,24/09/2025,Solar panel,1,216.49
+O00408,C0067,o00408@example.com,??,Mounting kit,2,53.27
+O00409,C0130,o00409@example.com,26/12/2025,Solar panel,8,777.84
+O00410,C0013,o00410@example.com,18 Aug 2025,Mounting kit,7,593.56
+O00411,C0134,o00411@example.com,05/08/2025,Inverter,6,679.04
+O00412,C0129,o00412@example.com,19.05.25,Inverter,7,691.66
+O00413,C0060,o00413@example.com,28/08/2025,Cable set,4,793.69
+O00414,C0014,o00414@example.com,07.07.25,Inverter,4,398.35
+O00415,C0121,o00415@example.com,16.03.25,Inverter,8,276.64
+O00416,C0034,o00416@example.com,22/09/2025,Battery pack,4,436.06
+O00417,C0155,o00417@example.com,14/02/2025,Smart meter,3,167.09
+O00418,C0010,o00418@example.com,2025-01-08,Solar panel,4,76.58
+O00419,C0140,o00419@example.com,2025-02-26,Solar panel,5,355.17
+O00420,C0026,o00420@example.com,22.03.25,Smart meter,7,391.41
+O00403,C0033,o00403@example.com,02.10.25,Smart meter,6,764.60
+O00421,C0124,o00421@example.com,01/08/2025,Inverter,7,276.55
+O00422,C0167,o00422@example.com,26 Mar 2025,Smart meter,9,296.72
+O00423,C0031,o00423@example.com,12/05/2025,Solar panel,2,577.60
+O00424,C0108,o00424@example.com,19 Sep 2025,Cable set,9,236.76
+O00425,C0028,o00425@example.com,03/03/2025,Mounting kit,7,815.14
+O00426,C0009,o00426@example.com,06.04.25,Solar panel,4,379.73
+O00427,C0139,o00427@example.com,9 Oct 2025,Inverter,8,617.10
+O00428,C0148,o00428@example.com,06.11.25,Inverter,3,512.64
+O00429,C0145,o00429@example.com,22.11.25,Battery pack,3,847.84
+O00430,C0006,o00430@example.com,20.08.25,Smart meter,8,253.47
+O00431,C0191,o00431@example.com,14/12/2025,Cable set,3,250.57
+O00432,C0191,o00432@example.com,02/08/2025,Smart meter,1,182.76
+O00433,C0057,o00433@example.com,2025-04-10,Inverter,4,632.97
+O00434,C0112,o00434@example.com,03.03.25,Battery pack,8,589.44
+O00435,C0015,,26/06/2025,Mounting kit,1,896.95
+O00436,C0129,o00436@example.com,03/02/2025,Battery pack,1,401.21
+O00437,C0192,o00437@example.com,25 Sep 2025,Solar panel,1,343.78
+O00438,C0081,o00438@example.com,13.09.25,Inverter,8,723.30
+O00439,C0180,o00439@example.com,15/03/2025,Mounting kit,9,886.25
+O00422,C0167,o00422@example.com,26 Mar 2025,Smart meter,9,296.72
+O00440,C0125,o00440@example.com,9 Aug 2025,Smart meter,1,116.54
+O00441,C0095,o00441@example.com,24 Nov 2025,Battery pack,7,846.62
+O00442,C0117,o00442@example.com,11 Nov 2025,Mounting kit,1,340.25
+O00443,C0049,o00443@example.com,15 Jan 2025,Mounting kit,9,725.75
+O00444,C0034,o00444@example.com,3 Oct 2025,Mounting kit,7,163.79
+O00445,C0169,o00445@example.com,17/08/2025,Cable set,1,471.71
+O00446,C0011,o00446@example.com,14/01/2025,Inverter,4,566.59
+O00447,C0021,o00447@example.com,10/11/2025,Cable set,6,529.59
+O00448,C0127,o00448@example.com,03.03.25,Solar panel,5,155.89
+O00449,C0076,o00449@example.com,02/06/2025,Cable set,6,413.03
+O00450,C0191,o00450@example.com,24/09/2025,Smart meter,1,328.73
+O00451,C0155,o00451@example.com,27.12.25,Battery pack,7,157.90
+O00452,C0050,o00452@example.com,20.11.25,Inverter,5,865.54
+O00453,C0021,o00453@example.com,2025-03-24,Inverter,8,813.35
+O00454,C0163,o00454@example.com,6 Jul 2025,Mounting kit,5,780.83
+O00455,C0049,o00455@example.com,06/12/2025,Battery pack,5,511.85
+O00456,C0034,o00456@example.com,2025-06-05,Smart meter,1,368.97
+O00457,C0010,o00457@example.com,2025-01-24,Mounting kit,3,610.79
+O00458,C0055,o00458@example.com,13 Nov 2025,Inverter,8,22.38
+O00441,C0095,o00441@example.com,24 Nov 2025,Battery pack,7,846.62
+O00459,C0078,o00459@example.com,2025-04-28,Cable set,8,250.77
+O00460,C0185,o00460@example.com,11/05/2025,Smart meter,7,602.71
+O00461,C0018,o00461@example.com,05/06/2025,Smart meter,7,363.10
+O00462,C0044,o00462@example.com,15/06/2025,Smart meter,6,146.99
+O00463,C0142,o00463@example.com,06/02/2025,Cable set,8,897.64
+O00464,C0162,o00464@example.com,07.10.25,Battery pack,4,724.58
+O00465,C0042,o00465@example.com,14/12/2025,Mounting kit,3,445.92
+O00466,C0086,o00466@example.com,12.03.25,Solar panel,1,483.54
+O00467,C0155,o00467@example.com,7 Apr 2025,Smart meter,1,79.20
+O00468,C0187,,8 Jan 2025,Smart meter,7,530.38
+O00469,C0088,o00469@example.com,21.07.25,Battery pack,3,441.30
+O00470,C0012,o00470@example.com,06.10.25,Smart meter,6,391.01
+O00471,C0108,o00471@example.com,23 Sep 2025,Cable set,7,386.92
+O00472,C0179,o00472@example.com,10/11/2025,Inverter,1,437.22
+O00473,C0166,o00473@example.com,04/10/2025,Cable set,4,472.67
+O00474,C0131,o00474@example.com,17 Jun 2025,Cable set,6,868.29
+O00475,C0038,o00475@example.com,10/08/2025,Cable set,7,845.05
+O00476,C0070,o00476@example.com,04/06/2025,Battery pack,9,605.04
+O00477,C0023,o00477@example.com,14/02/2025,Smart meter,9,182.54
+O00460,C0185,o00460@example.com,11/05/2025,Smart meter,7,602.71
+O00478,C0088,o00478@example.com,2025-06-26,Solar panel,7,620.11
+O00479,C0044,o00479@example.com,2025-07-12,Cable set,6,672.06
+O00480,C0187,o00480@example.com,12.05.25,Inverter,8,227.29
+O00481,C0015,o00481@example.com,02/05/2025,Inverter,4,69.26
+O00482,C0026,o00482@example.com,12/10/2025,Battery pack,8,40.37
+O00483,C0177,o00483@example.com,26.06.25,Battery pack,9,361.69
+O00484,C0056,o00484@example.com,20/12/2025,Mounting kit,1,882.29
+O00485,C0137,o00485@example.com,08.08.25,Smart meter,3,438.91
+O00486,C0092,o00486@example.com,04/04/2025,Inverter,6,394.25
+O00487,C0049,o00487@example.com,24 Feb 2025,Solar panel,6,289.84
+O00488,C0116,o00488@example.com,TBC,Mounting kit,5,312.07
+O00489,C0011,o00489@example.com,3 Feb 2025,Cable set,5,746.06
+O00490,C0062,o00490@example.com,2025-08-07,Mounting kit,7,708.32
+O00491,C0114,o00491@example.com,25/03/2025,Battery pack,8,163.70
+O00492,C0169,o00492@example.com,24 Mar 2025,Solar panel,5,201.29
+O00493,C9492,o00493@example.com,27.09.25,Battery pack,9,258.30
+O00494,C0081,o00494@example.com,2 Jul 2025,Inverter,7,872.55
+O00495,C0107,o00495@example.com,07.11.25,Smart meter,2,848.52
+O00496,C0152,o00496@example.com,26.04.25,Smart meter,2,416.75
+O00479,C0044,o00479@example.com,2025-07-12,Cable set,6,672.06
+O00497,C0124,o00497@example.com,03.12.25,Mounting kit,8,484.66
+O00498,C0016,o00498@example.com,19.09.25,Mounting kit,4,788.18
+O00499,C0085,o00499@example.com,03.04.25,Mounting kit,9,610.78
+O00500,C0179,o00500@example.com,05/07/2025,Cable set,4,153.35
+O00501,C0011,,21.02.25,Mounting kit,8,897.69
+O00502,C0111,o00502@example.com,22/09/2025,Battery pack,1,514.63
+O00503,C0126,o00503@example.com,19/05/2025,Solar panel,7,109.84
+O00504,C0020,o00504@example.com,23 Apr 2025,Smart meter,5,537.81
+O00505,C0140,o00505@example.com,09/06/2025,Mounting kit,2,351.97
+O00506,C0044,o00506@example.com,11/03/2025,Solar panel,2,284.79
+O00507,C0002,o00507@example.com,21 Jun 2025,Smart meter,2,678.48
+O00508,C0029,o00508@example.com,22.08.25,Mounting kit,6,322.75
+O00509,C0075,o00509@example.com,6 Sep 2025,Battery pack,8,651.39
+O00510,C0101,o00510@example.com,28/03/2025,Inverter,9,297.10
+O00511,C0144,o00511@example.com,28.05.25,Battery pack,7,86.07
+O00512,C0155,o00512@example.com,27.10.25,Mounting kit,2,464.98
+O00513,C0198,o00513@example.com,09.01.25,Smart meter,9,302.71
+O00514,C0026,o00514@example.com,02/07/2025,Cable set,9,883.32
+O00515,C0182,o00515@example.com,17.05.25,Cable set,5,721.51
+O00498,C0016,o00498@example.com,19.09.25,Mounting kit,4,788.18
+O00516,C0174,o00516@example.com,13/05/2025,Inverter,8,526.21
+O00517,C0091,o00517@example.com,4 Jul 2025,Battery pack,2,734.38
+O00518,C0016,o00518@example.com,26 Mar 2025,Solar panel,9,844.89
+O00519,C0094,o00519@example.com,19/07/2025,Solar panel,6,232.01
+O00520,C0132,o00520@example.com,2025-01-06,Inverter,7,55.47
+O00521,C0030,o00521@example.com,15 Oct 2025,Smart meter,9,216.83
+O00522,C0168,o00522@example.com,20/11/2025,Battery pack,1,819.35
+O00523,C0049,o00523@example.com,1 Jan 2025,Solar panel,6,243.94
+O00524,C0008,o00524@example.com,10 Dec 2025,Cable set,2,484.65
+O00525,C0144,o00525@example.com,24.01.25,Mounting kit,9,220.53
+O00526,C0160,o00526@example.com,13/11/2025,Cable set,5,277.72
+O00527,C0135,o00527@example.com,2025-06-24,Mounting kit,6,372.09
+O00528,C0127,o00528@example.com,12.10.25,Mounting kit,6,648.32
+O00529,C0011,o00529@example.com,7 Jul 2025,Mounting kit,4,767.98
+O00530,C0178,o00530@example.com,2025-08-27,Smart meter,8,734.56
+O00531,C0151,o00531@example.com,5 Jun 2025,Smart meter,1,383.53
+O00532,C0038,o00532@example.com,26 Oct 2025,Smart meter,7,379.04
+O00533,C0135,o00533@example.com,24.11.25,Inverter,2,275.95
+O00534,C0178,,2025-10-22,Inverter,3,691.46
+O00517,C0091,o00517@example.com,4 Jul 2025,Battery pack,2,734.38
+O00535,C0143,o00535@example.com,04/08/2025,Solar panel,1,162.32
+O00536,C0089,o00536@example.com,16.09.25,Mounting kit,6,449.57
+O00537,C0178,o00537@example.com,13.08.25,Mounting kit,1,644.26
+O00538,C0179,o00538@example.com,25 Nov 2025,Mounting kit,2,615.62
+O00539,C0185,o00539@example.com,20.03.25,Inverter,9,541.31
+O00540,C0108,o00540@example.com,2025-01-01,Solar panel,8,553.02
+O00541,C0090,o00541@example.com,17.05.25,Battery pack,9,87.21
+O00542,C0183,o00542@example.com,03/06/2025,Inverter,7,394.54
+O00543,C0166,o00543@example.com,25/02/2025,Inverter,5,367.36
+O00544,C0123,o00544@example.com,2025-12-16,Solar panel,6,752.39
+O00545,C0114,o00545@example.com,19 Aug 2025,Cable set,3,424.04
+O00546,C0132,o00546@example.com,10/09/2025,Inverter,9,88.11
+O00547,C0186,o00547@example.com,05/05/2025,Cable set,1,346.09
+O00548,C0039,o00548@example.com,02.03.25,Cable set,9,610.59
+O00549,C0115,o00549@example.com,2025-12-28,Cable set,9,324.64
+O00550,C0177,o00550@example.com,2025-06-01,Inverter,5,59.41
+O00551,C0039,o00551@example.com,2025-09-04,Cable set,4,672.56
+O00552,C0088,o00552@example.com,01.11.25,Smart meter,4,112.27
+O00553,C0091,o00553@example.com,28/05/2025,Battery pack,7,786.69
+O00536,C0089,o00536@example.com,16.09.25,Mounting kit,6,449.57
+O00554,C0177,o00554@example.com,16 May 2025,Cable set,7,305.40
+O00555,C0067,o00555@example.com,2025-02-26,Smart meter,4,794.01
+O00556,C0087,o00556@example.com,16.12.25,Battery pack,6,548.74
+O00557,C0030,o00557@example.com,08.08.25,Battery pack,7,60.62
+O00558,C0003,o00558@example.com,2025-02-21,Mounting kit,4,788.86
+O00559,C0166,o00559@example.com,26/05/2025,Smart meter,4,190.98
+O00560,C0006,o00560@example.com,20 Apr 2025,Battery pack,3,237.12
+O00561,C0076,o00561@example.com,01/05/2025,Battery pack,8,338.43
+O00562,C0076,o00562@example.com,27 Feb 2025,Solar panel,3,392.60
+O00563,C0137,o00563@example.com,2025-10-17,Battery pack,8,163.05
+O00564,C0200,o00564@example.com,2025-12-05,Smart meter,4,405.12
+O00565,C0052,o00565@example.com,23/06/2025,Mounting kit,1,342.87
+O00566,C0194,o00566@example.com,03.04.25,Mounting kit,8,257.50
+O00567,C0059,,14/05/2025,Mounting kit,3,665.41
+O00568,C0188,o00568@example.com,next week,Mounting kit,8,30.82
+O00569,C0123,o00569@example.com,2025-02-18,Smart meter,1,338.84
+O00570,C0077,o00570@example.com,11.02.25,Cable set,8,70.56
+O00571,C0018,o00571@example.com,06.03.25,Cable set,6,737.74
+O00572,C0068,o00572@example.com,20 May 2025,Solar panel,2,655.33
+O00555,C0067,o00555@example.com,2025-02-26,Smart meter,4,794.01
+O00573,C0138,o00573@example.com,19 Oct 2025,Inverter,4,399.45
+O00574,C0114,o00574@example.com,7 Dec 2025,Smart meter,2,521.97
+O00575,C0090,o00575@example.com,2025-01-24,Cable set,1,755.66
+O00576,C0112,o00576@example.com,17 Feb 2025,Smart meter,2,842.64
+O00577,C0118,o00577@example.com,18 Nov 2025,Cable set,6,481.13
+O00578,C0019,o00578@example.com,14 Nov 2025,Mounting kit,2,104.26
+O00579,C0003,o00579@example.com,2025-12-13,Smart meter,4,140.45
+O00580,C0178,o00580@example.com,10.03.25,Cable set,1,158.22
+O00581,C0004,o00581@example.com,15/05/2025,Battery pack,2,248.74
+O00582,C0139,o00582@example.com,08.11.25,Cable set,1,686.18
+O00583,C0004,o00583@example.com,23 Jan 2025,Inverter,2,253.71
+O00584,C0153,o00584@example.com,02/06/2025,Inverter,4,661.03
+O00585,C0127,o00585@example.com,25 Nov 2025,Inverter,9,835.69
+O00586,C0006,o00586@example.com,10 Dec 2025,Smart meter,2,461.26
+O00587,C0141,o00587@example.com,26 Jun 2025,Smart meter,1,479.75
+O00588,C0171,o00588@example.com,2025-07-06,Mounting kit,8,896.41
+O00589,C0029,o00589@example.com,6 May 2025,Smart meter,6,694.66
+O00590,C0175,o00590@example.com,2025-06-01,Cable set,7,56.58
+O00591,C0026,o00591@example.com,2025-10-17,Cable set,6,411.92
+O00574,C0114,o00574@example.com,7 Dec 2025,Smart meter,2,521.97
+O00592,C0029,o00592@example.com,22/03/2025,Inverter,8,504.88
+O00593,C0067,o00593@example.com,08.10.25,Mounting kit,8,830.04
+O00594,C0010,o00594@example.com,2025-01-27,Battery pack,7,743.09
+O00595,C0061,o00595@example.com,14/06/2025,Battery pack,1,29.04
+O00596,C0117,o00596@example.com,2025-07-05,Cable set,2,33.01
+O00597,C0064,o00597@example.com,11.06.25,Battery pack,8,863.45
+O00598,C0107,o00598@example.com,1 Nov 2025,Cable set,1,123.62
+O00599,C0094,o00599@example.com,21.06.25,Smart meter,9,542.82
+O00600,C0008,,14 Nov 2025,Inverter,7,112.65
+O00601,C0083,o00601@example.com,11 Nov 2025,Battery pack,5,163.54
+O00602,C0172,o00602@example.com,2025-02-13,Battery pack,1,574.94
+O00603,C0122,o00603@example.com,07/12/2025,Battery pack,6,897.82
+O00604,C0136,o00604@example.com,2025-12-02,Smart meter,2,874.84
+O00605,C0095,o00605@example.com,13/08/2025,Battery pack,8,891.37
+O00606,C0166,o00606@example.com,03/03/2025,Mounting kit,7,179.95
+O00607,C0120,o00607@example.com,2025-11-23,Smart meter,8,85.07
+O00608,C0200,o00608@example.com,2025-10-15,Mounting kit,5,44.43
+O00609,C0116,o00609@example.com,2025-05-17,Battery pack,7,352.54
+O00610,C0018,o00610@example.com,20.05.25,Cable set,8,346.48
+O00593,C0067,o00593@example.com,08.10.25,Mounting kit,8,830.04
+O00611,C0120,o00611@example.com,13/11/2025,Cable set,3,690.57
+O00612,C0022,o00612@example.com,12/02/2025,Battery pack,2,701.99
+O00613,C9612,o00613@example.com,01.10.25,Battery pack,1,867.87
+O00614,C0059,o00614@example.com,24.03.25,Solar panel,4,140.38
+O00615,C0003,o00615@example.com,09.12.25,Battery pack,3,54.27
+O00616,C0080,o00616@example.com,16/03/2025,Solar panel,4,884.90
+O00617,C0012,o00617@example.com,10/10/2025,Battery pack,6,456.91
+O00618,C0008,o00618@example.com,12/04/2025,Smart meter,2,232.64
+O00619,C0187,o00619@example.com,2025-09-22,Mounting kit,1,610.64
+O00620,C0032,o00620@example.com,2025-09-23,Solar panel,9,689.27
+O00621,C0097,o00621@example.com,2025-09-21,Smart meter,6,116.43
+O00622,C0063,o00622@example.com,2025-10-07,Cable set,5,768.11
+O00623,C0051,o00623@example.com,11 May 2025,Smart meter,5,593.96
+O00624,C0127,o00624@example.com,2025-06-02,Smart meter,7,141.47
+O00625,C0162,o00625@example.com,27.03.25,Mounting kit,4,69.66
+O00626,C0035,o00626@example.com,19/05/2025,Cable set,8,677.14
+O00627,C0020,o00627@example.com,2025-09-21,Cable set,1,453.52
+O00628,C0094,o00628@example.com,27 Apr 2025,Solar panel,4,292.86
+O00629,C0103,o00629@example.com,22/01/2025,Mounting kit,6,108.47
+O00612,C0022,o00612@example.com,12/02/2025,Battery pack,2,701.99
+O00630,C0076,o00630@example.com,28.11.25,Smart meter,3,635.12
+O00631,C0143,o00631@example.com,17.05.25,Inverter,8,56.48
+O00632,C0092,o00632@example.com,20.07.25,Inverter,8,835.71
+O00633,C0175,,9 Sep 2025,Inverter,9,192.70
+O00634,C0032,o00634@example.com,2025-12-20,Mounting kit,5,774.05
+O00635,C0185,o00635@example.com,2025-10-02,Solar panel,7,365.34
+O00636,C0069,o00636@example.com,12.01.25,Cable set,6,771.54
+O00637,C0114,o00637@example.com,2025-02-27,Smart meter,9,782.30
+O00638,C0143,o00638@example.com,18/07/2025,Smart meter,2,660.42
+O00639,C0169,o00639@example.com,2025-09-14,Battery pack,2,138.71
+O00640,C0065,o00640@example.com,08.10.25,Smart meter,3,898.72
+O00641,C0151,o00641@example.com,24/06/2025,Solar panel,3,578.33
+O00642,C0101,o00642@example.com,08.08.25,Mounting kit,4,40.44
+O00643,C0150,o00643@example.com,09.05.25,Mounting kit,4,841.78
+O00644,C0010,o00644@example.com,12/01/2025,Inverter,1,570.66
+O00645,C0169,o00645@example.com,2025-01-20,Smart meter,2,129.37
+O00646,C0150,o00646@example.com,06/01/2025,Smart meter,6,833.89
+O00647,C0085,o00647@example.com,18 Mar 2025,Inverter,8,612.56
+O00648,C0023,o00648@example.com,TBC,Solar panel,8,805.36
+O00631,C0143,o00631@example.com,17.05.25,Inverter,8,56.48
+O00649,C0182,o00649@example.com,16/03/2025,Inverter,7,670.88
+O00650,C0122,o00650@example.com,25 Mar 2025,Battery pack,6,499.29
+O00651,C0179,o00651@example.com,17 Apr 2025,Solar panel,6,852.59
+O00652,C0060,o00652@example.com,2025-12-19,Cable set,2,419.73
+O00653,C0129,o00653@example.com,2025-12-11,Solar panel,6,535.57
+O00654,C0112,o00654@example.com,16 May 2025,Mounting kit,7,675.91
+O00655,C0084,o00655@example.com,2025-09-09,Smart meter,5,605.08
+O00656,C0069,o00656@example.com,19.05.25,Mounting kit,2,369.34
+O00657,C0132,o00657@example.com,11/01/2025,Mounting kit,5,537.09
+O00658,C0100,o00658@example.com,2025-01-09,Mounting kit,4,580.73
+O00659,C0028,o00659@example.com,22/07/2025,Battery pack,2,885.21
+O00660,C0021,o00660@example.com,2025-03-05,Cable set,5,84.06
+O00661,C0110,o00661@example.com,23/03/2025,Cable set,9,53.69
+O00662,C0047,o00662@example.com,03.03.25,Cable set,6,475.58
+O00663,C0105,o00663@example.com,28/12/2025,Battery pack,2,653.42
+O00664,C0110,o00664@example.com,25.09.25,Cable set,8,583.79
+O00665,C0062,o00665@example.com,03.04.25,Cable set,1,371.99
+O00666,C0098,,2025-04-24,Cable set,5,830.29
+O00667,C0142,o00667@example.com,21/05/2025,Solar panel,3,751.18
+O00650,C0122,o00650@example.com,25 Mar 2025,Battery pack,6,499.29
+O00668,C0140,o00668@example.com,22/12/2025,Inverter,1,496.15
+O00669,C0010,o00669@example.com,13.04.25,Cable set,9,871.08
+O00670,C0021,o00670@example.com,25.12.25,Solar panel,8,748.78
+O00671,C0085,o00671@example.com,16 Feb 2025,Cable set,8,123.37
+O00672,C0199,o00672@example.com,2025-05-18,Smart meter,8,214.84
+O00673,C0168,o00673@example.com,2025-04-07,Solar panel,3,133.44
+O00674,C0159,o00674@example.com,03.04.25,Inverter,3,541.50
+O00675,C0172,o00675@example.com,9 Sep 2025,Cable set,4,95.56
+O00676,C0133,o00676@example.com,25/10/2025,Smart meter,5,545.29
+O00677,C0184,o00677@example.com,10 Nov 2025,Cable set,6,153.85
+O00678,C0019,o00678@example.com,2025-02-02,Mounting kit,9,620.65
+O00679,C0085,o00679@example.com,04.06.25,Battery pack,5,27.41
+O00680,C0169,o00680@example.com,2025-05-26,Solar panel,3,883.53
+O00681,C0154,o00681@example.com,5 Feb 2025,Cable set,3,597.70
+O00682,C0105,o00682@example.com,21.10.25,Inverter,7,554.40
+O00683,C0078,o00683@example.com,28.04.25,Solar panel,5,443.57
+O00684,C0109,o00684@example.com,2025-01-24,Cable set,1,434.77
+O00685,C0160,o00685@example.com,3 Feb 2025,Cable set,5,199.72
+O00686,C0195,o00686@example.com,2025-12-05,Mounting kit,1,576.32
+O00669,C0010,o00669@example.com,13.04.25,Cable set,9,871.08
+O00687,C0180,o00687@example.com,08/05/2025,Inverter,2,43.22
+O00688,C0148,o00688@example.com,25 Oct 2025,Inverter,9,37.81
+O00689,C0120,o00689@example.com,06/12/2025,Cable set,7,614.59
+O00690,C0183,o00690@example.com,26/08/2025,Mounting kit,5,146.31
+O00691,C0169,o00691@example.com,2025-10-01,Inverter,9,489.50
+O00692,C0020,o00692@example.com,2025-03-14,Mounting kit,1,621.49
+O00693,C0198,o00693@example.com,2025-07-03,Smart meter,1,330.62
+O00694,C0195,o00694@example.com,06.05.25,Battery pack,8,699.24
+O00695,C0107,o00695@example.com,25.11.25,Cable set,4,540.15
+O00696,C0044,o00696@example.com,14/03/2025,Inverter,5,699.61
+O00697,C0080,o00697@example.com,16.09.25,Battery pack,1,797.63
+O00698,C0172,o00698@example.com,25 Sep 2025,Smart meter,4,577.61
+O00699,C0051,,21 Jul 2025,Battery pack,5,20.58
+O00700,C0069,o00700@example.com,27.02.25,Smart meter,8,810.40
+O00701,C0049,o00701@example.com,21 Aug 2025,Inverter,8,500.45
+O00702,C0153,o00702@example.com,28.10.25,Solar panel,1,284.42
+O00703,C0013,o00703@example.com,2025-08-18,Battery pack,4,40.57
+O00704,C0183,o00704@example.com,05.06.25,Solar panel,2,146.85
+O00705,C0073,o00705@example.com,06/10/2025,Inverter,2,449.19
+O00688,C0148,o00688@example.com,25 Oct 2025,Inverter,9,37.81
+O00706,C0150,o00706@example.com,11 Jan 2025,Cable set,2,332.52
+O00707,C0090,o00707@example.com,12.09.25,Inverter,8,155.92
+O00708,C0087,o00708@example.com,2025-05-06,Mounting kit,9,764.13
+O00709,C0134,o00709@example.com,11 Apr 2025,Mounting kit,2,777.62
+O00710,C0134,o00710@example.com,14.12.25,Solar panel,3,586.73
+O00711,C0133,o00711@example.com,13 Sep 2025,Inverter,2,436.30
+O00712,C0113,o00712@example.com,2025-12-25,Mounting kit,3,650.46
+O00713,C0107,o00713@example.com,12/10/2025,Mounting kit,3,40.68
+O00714,C0131,o00714@example.com,13/09/2025,Smart meter,9,534.88
+O00715,C0187,o00715@example.com,02/04/2025,Cable set,5,780.43
+O00716,C0064,o00716@example.com,09/01/2025,Mounting kit,1,287.45
+O00717,C0137,o00717@example.com,03.01.25,Smart meter,4,222.79
+O00718,C0054,o00718@example.com,2025-02-07,Solar panel,4,144.18
+O00719,C0162,o00719@example.com,2025-03-14,Mounting kit,1,600.03
+O00720,C0172,o00720@example.com,19 Nov 2025,Smart meter,4,26.43
+O00721,C0099,o00721@example.com,9 May 2025,Battery pack,1,447.67
+O00722,C0157,o00722@example.com,2025-03-04,Mounting kit,1,298.96
+O00723,C0064,o00723@example.com,2025-06-26,Solar panel,1,453.66
+O00724,C0050,o00724@example.com,2025-04-26,Smart meter,3,146.82
+O00707,C0090,o00707@example.com,12.09.25,Inverter,8,155.92
+O00725,C0006,o00725@example.com,06/07/2025,Solar panel,6,441.49
+O00726,C0052,o00726@example.com,2025-07-26,Inverter,2,276.22
+O00727,C0156,o00727@example.com,10.06.25,Solar panel,2,391.69
+O00728,C0112,o00728@example.com,TBC,Inverter,8,57.89
+O00729,C0173,o00729@example.com,2025-04-28,Cable set,7,896.99
+O00730,C0078,o00730@example.com,05/07/2025,Smart meter,5,857.35
+O00731,C0129,o00731@example.com,08/12/2025,Cable set,6,506.91
+O00732,C0197,,2025-05-14,Battery pack,4,694.40
+O00733,C9732,o00733@example.com,22.07.25,Inverter,3,611.79
+O00734,C0132,o00734@example.com,2025-04-19,Cable set,4,516.97
+O00735,C0131,o00735@example.com,17.08.25,Mounting kit,5,99.90
+O00736,C0121,o00736@example.com,27/09/2025,Mounting kit,4,481.89
+O00737,C0153,o00737@example.com,23 Nov 2025,Battery pack,9,407.26
+O00738,C0065,o00738@example.com,10.04.25,Cable set,4,90.94
+O00739,C0069,o00739@example.com,26.07.25,Smart meter,1,456.44
+O00740,C0068,o00740@example.com,2025-12-11,Mounting kit,8,570.24
+O00741,C0157,o00741@example.com,22 Jul 2025,Cable set,9,706.95
+O00742,C0061,o00742@example.com,28.09.25,Inverter,8,703.56
+O00743,C0186,o00743@example.com,15 Apr 2025,Cable set,8,598.33
+O00726,C0052,o00726@example.com,2025-07-26,Inverter,2,276.22
+O00744,C0013,o00744@example.com,17 Oct 2025,Cable set,4,656.90
+O00745,C0098,o00745@example.com,20.03.25,Battery pack,2,698.28
+O00746,C0104,o00746@example.com,21.09.25,Cable set,5,26.42
+O00747,C0107,o00747@example.com,14 Nov 2025,Cable set,8,468.70
+O00748,C0053,o00748@example.com,14/09/2025,Solar panel,9,681.48
+O00749,C0055,o00749@example.com,2025-01-03,Inverter,7,593.07
+O00750,C0135,o00750@example.com,2025-05-06,Mounting kit,7,39.38
+O00751,C0132,o00751@example.com,16/02/2025,Battery pack,9,697.15
+O00752,C0109,o00752@example.com,23 May 2025,Mounting kit,7,504.40
+O00753,C0151,o00753@example.com,14.01.25,Cable set,7,156.97
+O00754,C0130,o00754@example.com,06/07/2025,Inverter,7,545.28
+O00755,C0111,o00755@example.com,28 Sep 2025,Battery pack,1,197.93
+O00756,C0087,o00756@example.com,26.11.25,Solar panel,2,687.20
+O00757,C0142,o00757@example.com,2025-08-11,Cable set,4,281.76
+O00758,C0004,o00758@example.com,07/02/2025,Cable set,1,172.34
+O00759,C0037,o00759@example.com,15/03/2025,Cable set,6,489.39
+O00760,C0088,o00760@example.com,10 May 2025,Solar panel,2,331.12
+O00761,C0020,o00761@example.com,02.04.25,Solar panel,5,712.12
+O00762,C0141,o00762@example.com,4 Nov 2025,Battery pack,9,780.53
+O00745,C0098,o00745@example.com,20.03.25,Battery pack,2,698.28
+O00763,C0155,o00763@example.com,3 Aug 2025,Inverter,3,275.71
+O00764,C0071,o00764@example.com,1 Feb 2025,Battery pack,6,760.33
+O00765,C0166,,2025-02-19,Inverter,3,457.78
+O00766,C0162,o00766@example.com,13/06/2025,Battery pack,3,848.22
+O00767,C0079,o00767@example.com,11 Apr 2025,Cable set,8,132.40
+O00768,C0028,o00768@example.com,13 Feb 2025,Inverter,9,296.02
+O00769,C0066,o00769@example.com,2025-03-20,Battery pack,1,602.63
+O00770,C0044,o00770@example.com,10/01/2025,Cable set,4,595.26
+O00771,C0021,o00771@example.com,04.12.25,Mounting kit,7,396.72
+O00772,C0171,o00772@example.com,16.11.25,Solar panel,9,787.63
+O00773,C0016,o00773@example.com,27/11/2025,Cable set,9,641.72
+O00774,C0095,o00774@example.com,14/03/2025,Cable set,2,458.87
+O00775,C0117,o00775@example.com,18 Dec 2025,Solar panel,3,224.22
+O00776,C0117,o00776@example.com,2025-01-22,Battery pack,8,147.36
+O00777,C0136,o00777@example.com,5 May 2025,Inverter,8,817.68
+O00778,C0192,o00778@example.com,2025-11-07,Battery pack,4,278.42
+O00779,C0070,o00779@example.com,2025-12-16,Mounting kit,3,712.71
+O00780,C0045,o00780@example.com,7 Dec 2025,Smart meter,7,794.33
+O00781,C0015,o00781@example.com,07/03/2025,Smart meter,4,267.62
+O00764,C0071,o00764@example.com,1 Feb 2025,Battery pack,6,760.33
+O00782,C0100,o00782@example.com,05.11.25,Mounting kit,4,605.55
+O00783,C0171,o00783@example.com,11/03/2025,Cable set,4,254.98
+O00784,C0117,o00784@example.com,5 Jun 2025,Mounting kit,1,774.66
+O00785,C0010,o00785@example.com,2025-02-22,Battery pack,9,371.86
+O00786,C0173,o00786@example.com,03.03.25,Mounting kit,4,735.65
+O00787,C0034,o00787@example.com,24.02.25,Inverter,5,421.32
+O00788,C0047,o00788@example.com,25 Sep 2025,Cable set,6,543.56
+O00789,C0022,o00789@example.com,23.08.25,Inverter,9,35.67
+O00790,C0155,o00790@example.com,13 May 2025,Mounting kit,6,597.19
+O00791,C0013,o00791@example.com,7 Sep 2025,Solar panel,9,413.33
+O00792,C0193,o00792@example.com,19 Aug 2025,Battery pack,1,535.82
+O00793,C0061,o00793@example.com,2025-01-25,Smart meter,9,655.35
+O00794,C0073,o00794@example.com,6 Mar 2025,Smart meter,8,654.98
+O00795,C0112,o00795@example.com,13/03/2025,Mounting kit,2,590.06
+O00796,C0181,o00796@example.com,2025-03-05,Inverter,5,70.94
+O00797,C0146,o00797@example.com,2025-03-04,Inverter,8,899.83
+O00798,C0062,,17/05/2025,Battery pack,2,363.66
+O00799,C0079,o00799@example.com,2025-03-11,Battery pack,2,587.85
+O00800,C0105,o00800@example.com,13/10/2025,Battery pack,4,439.07
+O00783,C0171,o00783@example.com,11/03/2025,Cable set,4,254.98
+O00801,C0124,o00801@example.com,22 Feb 2025,Solar panel,8,379.07
+O00802,C0192,o00802@example.com,2025-09-06,Mounting kit,7,327.70
+O00803,C0184,o00803@example.com,2025-07-12,Cable set,9,655.15
+O00804,C0033,o00804@example.com,2025-12-25,Smart meter,6,274.11
+O00805,C0076,o00805@example.com,11 Mar 2025,Inverter,6,690.52
+O00806,C0047,o00806@example.com,04.01.25,Inverter,6,344.09
+O00807,C0079,o00807@example.com,23 Apr 2025,Mounting kit,8,83.42
+O00808,C0191,o00808@example.com,??,Solar panel,6,654.48
+O00809,C0166,o00809@example.com,12.06.25,Mounting kit,5,567.40
+O00810,C0024,o00810@example.com,2025-06-11,Solar panel,7,105.21
+O00811,C0152,o00811@example.com,7 Sep 2025,Battery pack,1,742.93
+O00812,C0024,o00812@example.com,2025-04-23,Cable set,1,139.45
+O00813,C0068,o00813@example.com,2025-02-20,Inverter,7,72.37
+O00814,C0111,o00814@example.com,2025-08-02,Mounting kit,1,99.04
+O00815,C0113,o00815@example.com,25 Mar 2025,Inverter,7,711.00
+O00816,C0172,o00816@example.com,10 Nov 2025,Smart meter,2,305.17
+O00817,C0092,o00817@example.com,18/03/2025,Mounting kit,5,119.23
+O00818,C0183,o00818@example.com,7 Jun 2025,Mounting kit,2,133.11
+O00819,C0140,o00819@example.com,01/06/2025,Battery pack,5,93.38
+O00802,C0192,o00802@example.com,2025-09-06,Mounting kit,7,327.70
+O00820,C0026,o00820@example.com,08.11.25,Battery pack,5,642.30
+O00821,C0150,o00821@example.com,18/09/2025,Battery pack,2,159.03
+O00822,C0045,o00822@example.com,15 Sep 2025,Smart meter,2,245.24
+O00823,C0162,o00823@example.com,2025-06-26,Battery pack,9,343.57
+O00824,C0162,o00824@example.com,25.10.25,Cable set,2,427.34
+O00825,C0098,o00825@example.com,21 Feb 2025,Solar panel,5,120.53
+O00826,C0098,o00826@example.com,19.12.25,Cable set,2,831.41
+O00827,C0055,o00827@example.com,01.10.25,Smart meter,3,139.91
+O00828,C0200,o00828@example.com,1 Aug 2025,Battery pack,3,170.85
+O00829,C0170,o00829@example.com,3 May 2025,Inverter,9,200.45
+O00830,C0100,o00830@example.com,01/04/2025,Cable set,5,148.14
+O00831,C0014,,2 Jun 2025,Solar panel,8,678.00
+O00832,C0164,o00832@example.com,17 Jul 2025,Solar panel,9,106.82
+O00833,C0069,o00833@example.com,16/09/2025,Mounting kit,5,352.09
+O00834,C0146,o00834@example.com,22.01.25,Smart meter,8,289.20
+O00835,C0160,o00835@example.com,25 Jan 2025,Inverter,6,287.07
+O00836,C0171,o00836@example.com,2025-12-20,Battery pack,4,384.49
+O00837,C0100,o00837@example.com,19 Mar 2025,Battery pack,4,338.58
+O00838,C0001,o00838@example.com,2025-04-05,Solar panel,1,887.81
+O00821,C0150,o00821@example.com,18/09/2025,Battery pack,2,159.03
+O00839,C0188,o00839@example.com,13 Jun 2025,Solar panel,3,26.62
+O00840,C0119,o00840@example.com,11.07.25,Mounting kit,4,803.79
+O00841,C0019,o00841@example.com,19.06.25,Solar panel,7,556.95
+O00842,C0181,o00842@example.com,19 Dec 2025,Battery pack,6,495.70
+O00843,C0153,o00843@example.com,23.12.25,Smart meter,5,779.52
+O00844,C0094,o00844@example.com,10 Sep 2025,Inverter,7,795.75
+O00845,C0102,o00845@example.com,11.06.25,Inverter,6,539.29
+O00846,C0044,o00846@example.com,2025-03-02,Solar panel,1,290.16
+O00847,C0125,o00847@example.com,21/10/2025,Inverter,6,737.86
+O00848,C0072,o00848@example.com,2 Apr 2025,Inverter,7,569.08
+O00849,C0194,o00849@example.com,28.08.25,Cable set,4,177.40
+O00850,C0168,o00850@example.com,18.08.25,Solar panel,3,580.41
+O00851,C0099,o00851@example.com,2025-03-23,Inverter,1,637.78
+O00852,C0131,o00852@example.com,18 Jul 2025,Cable set,1,164.15
+O00853,C9852,o00853@example.com,10/10/2025,Smart meter,6,585.07
+O00854,C0036,o00854@example.com,4 Jul 2025,Cable set,2,90.13
+O00855,C0092,o00855@example.com,05/10/2025,Cable set,4,714.04
+O00856,C0141,o00856@example.com,18 Nov 2025,Inverter,8,248.73
+O00857,C0028,o00857@example.com,2025-12-13,Smart meter,1,845.43
+O00840,C0119,o00840@example.com,11.07.25,Mounting kit,4,803.79
+O00858,C0017,o00858@example.com,25 Jan 2025,Solar panel,1,855.10
+O00859,C0150,o00859@example.com,2025-09-28,Solar panel,2,484.48
+O00860,C0116,o00860@example.com,15/12/2025,Inverter,9,63.94
+O00861,C0169,o00861@example.com,11 Jan 2025,Inverter,8,101.54
+O00862,C0023,o00862@example.com,2 May 2025,Mounting kit,3,508.00
+O00863,C0001,o00863@example.com,19 Nov 2025,Cable set,4,620.43
+O00864,C0141,,11 Feb 2025,Battery pack,9,779.92
+O00865,C0187,o00865@example.com,2025-02-27,Mounting kit,3,353.97
+O00866,C0043,o00866@example.com,2025-02-21,Mounting kit,8,164.66
+O00867,C0143,o00867@example.com,09.09.25,Cable set,3,673.66
+O00868,C0084,o00868@example.com,19 Mar 2025,Inverter,6,254.16
+O00869,C0073,o00869@example.com,2025-09-13,Cable set,8,368.38
+O00870,C0122,o00870@example.com,25.12.25,Battery pack,3,448.87
+O00871,C0094,o00871@example.com,25.07.25,Solar panel,6,73.39
+O00872,C0092,o00872@example.com,24.04.25,Solar panel,2,54.07
+O00873,C0120,o00873@example.com,27/07/2025,Smart meter,2,809.94
+O00874,C0014,o00874@example.com,26.05.25,Solar panel,7,807.77
+O00875,C0138,o00875@example.com,2025-04-26,Cable set,3,363.44
+O00876,C0133,o00876@example.com,11/08/2025,Smart meter,8,886.79
+O00859,C0150,o00859@example.com,2025-09-28,Solar panel,2,484.48
+O00877,C0098,o00877@example.com,2025-01-28,Solar panel,8,898.48
+O00878,C0138,o00878@example.com,2025-02-06,Solar panel,6,622.61
+O00879,C0179,o00879@example.com,25/09/2025,Cable set,9,658.00
+O00880,C0005,o00880@example.com,17/05/2025,Mounting kit,7,614.80
+O00881,C0179,o00881@example.com,8 Jun 2025,Battery pack,4,375.23
+O00882,C0133,o00882@example.com,20/01/2025,Cable set,5,230.85
+O00883,C0031,o00883@example.com,06.12.25,Mounting kit,4,217.36
+O00884,C0137,o00884@example.com,23.05.25,Mounting kit,8,563.74
+O00885,C0097,o00885@example.com,8 Oct 2025,Inverter,9,552.76
+O00886,C0151,o00886@example.com,14/11/2025,Battery pack,9,196.13
+O00887,C0112,o00887@example.com,2025-01-10,Smart meter,1,264.74
+O00888,C0184,o00888@example.com,31/02/2025,Solar panel,6,206.16
+O00889,C0187,o00889@example.com,15.11.25,Inverter,2,399.27
+O00890,C0075,o00890@example.com,11/06/2025,Battery pack,1,617.35
+O00891,C0046,o00891@example.com,15.04.25,Cable set,1,304.27
+O00892,C0157,o00892@example.com,2025-07-11,Solar panel,1,701.18
+O00893,C0129,o00893@example.com,28 Dec 2025,Inverter,8,686.27
+O00894,C0129,o00894@example.com,2025-07-10,Mounting kit,4,242.46
+O00895,C0175,o00895@example.com,02/11/2025,Smart meter,7,378.78
+O00878,C0138,o00878@example.com,2025-02-06,Solar panel,6,622.61
+O00896,C0121,o00896@example.com,24/04/2025,Battery pack,1,695.51
+O00897,C0182,,05/07/2025,Solar panel,1,606.89
+O00898,C0121,o00898@example.com,14.12.25,Inverter,8,65.15
+O00899,C0163,o00899@example.com,21/01/2025,Smart meter,3,685.82
+O00900,C0181,o00900@example.com,2025-11-03,Solar panel,1,688.41
+O00901,C0048,o00901@example.com,10.03.25,Smart meter,8,586.47
+O00902,C0035,o00902@example.com,2025-08-06,Mounting kit,6,64.83
+O00903,C0196,o00903@example.com,2025-12-10,Cable set,9,686.51
+O00904,C0082,o00904@example.com,4 Jun 2025,Inverter,8,756.80
+O00905,C0118,o00905@example.com,22/12/2025,Battery pack,3,246.49
+O00906,C0077,o00906@example.com,06.10.25,Smart meter,6,668.19
+O00907,C0055,o00907@example.com,22 Aug 2025,Solar panel,9,736.97
+O00908,C0122,o00908@example.com,2025-09-28,Inverter,8,384.41
+O00909,C0164,o00909@example.com,16/01/2025,Inverter,2,109.56
+O00910,C0143,o00910@example.com,12.07.25,Solar panel,1,35.12
+O00911,C0156,o00911@example.com,28/07/2025,Solar panel,9,467.93
+O00912,C0111,o00912@example.com,01/03/2025,Cable set,4,117.09
+O00913,C0152,o00913@example.com,22/10/2025,Cable set,6,527.69
+O00914,C0126,o00914@example.com,19/11/2025,Inverter,3,643.73
+O00916,C0179,o00916@example.com,18.09.25,Cable set,4,25.55
+O00915,C0003,o00915@example.com,24/12/2025,Mounting kit,6,293.34
+O00916,C0179,o00916@example.com,18.09.25,Cable set,4,25.55
+O00917,C0200,o00917@example.com,7 Jan 2025,Inverter,6,460.22
+O00918,C0022,o00918@example.com,2025-07-09,Solar panel,3,26.10
+O00919,C0080,o00919@example.com,03/11/2025,Smart meter,7,424.12
+O00920,C0138,o00920@example.com,2025-03-03,Mounting kit,3,736.79
+O00921,C0130,o00921@example.com,10/04/2025,Mounting kit,4,707.63
+O00922,C0027,o00922@example.com,2025-06-21,Smart meter,9,565.70
+O00923,C0058,o00923@example.com,27/12/2025,Smart meter,1,783.50
+O00924,C0090,o00924@example.com,24 May 2025,Battery pack,3,695.40
+O00925,C0133,o00925@example.com,25 Mar 2025,Cable set,4,587.35
+O00926,C0071,o00926@example.com,24/03/2025,Cable set,6,447.91
+O00927,C0066,o00927@example.com,2025-09-04,Cable set,4,160.04
+O00928,C0069,o00928@example.com,04/05/2025,Mounting kit,7,256.08
+O00929,C0106,o00929@example.com,14/10/2025,Smart meter,9,138.07
+O00930,C0082,,09.06.25,Mounting kit,5,234.86
+O00931,C0001,o00931@example.com,2025-11-19,Cable set,8,194.67
+O00932,C0134,o00932@example.com,16 Mar 2025,Mounting kit,5,548.59
+O00933,C0053,o00933@example.com,26 Oct 2025,Cable set,3,798.56
+O00935,C0116,o00935@example.com,2025-01-13,Battery pack,7,657.89
+O00934,C0139,o00934@example.com,06/06/2025,Cable set,4,795.73
+O00935,C0116,o00935@example.com,2025-01-13,Battery pack,7,657.89
+O00936,C0189,o00936@example.com,16 Feb 2025,Smart meter,5,236.30
+O00937,C0042,o00937@example.com,28/05/2025,Mounting kit,2,367.38
+O00938,C0099,o00938@example.com,2025-02-10,Mounting kit,7,223.96
+O00939,C0165,o00939@example.com,27.11.25,Smart meter,3,853.55
+O00940,C0043,o00940@example.com,19.01.25,Cable set,6,549.76
+O00941,C0187,o00941@example.com,11.04.25,Smart meter,1,269.72
+O00942,C0149,o00942@example.com,2025-06-28,Smart meter,8,232.42
+O00943,C0043,o00943@example.com,01/06/2025,Mounting kit,6,205.32
+O00944,C0088,o00944@example.com,11/06/2025,Inverter,3,156.37
+O00945,C0057,o00945@example.com,14/10/2025,Cable set,7,257.56
+O00946,C0183,o00946@example.com,17.03.25,Solar panel,3,177.91
+O00947,C0112,o00947@example.com,28 Aug 2025,Solar panel,4,102.11
+O00948,C0023,o00948@example.com,2025-06-05,Mounting kit,2,367.47
+O00949,C0083,o00949@example.com,2025-12-16,Mounting kit,4,769.48
+O00950,C0142,o00950@example.com,02.07.25,Battery pack,3,206.20
+O00951,C0030,o00951@example.com,04.06.25,Cable set,6,498.78
+O00952,C0082,o00952@example.com,2025-09-08,Solar panel,3,44.17
+O00954,C0130,o00954@example.com,16/09/2025,Inverter,4,28.89
+O00953,C0047,o00953@example.com,13 Nov 2025,Inverter,6,836.31
+O00954,C0130,o00954@example.com,16/09/2025,Inverter,4,28.89
+O00955,C0184,o00955@example.com,06/06/2025,Solar panel,1,828.31
+O00956,C0097,o00956@example.com,2025-12-27,Inverter,1,263.05
+O00957,C0159,o00957@example.com,17 Sep 2025,Smart meter,9,758.84
+O00958,C0128,o00958@example.com,18.05.25,Solar panel,2,303.28
+O00959,C0058,o00959@example.com,2025-04-24,Smart meter,5,41.73
+O00960,C0166,o00960@example.com,3 Feb 2025,Solar panel,8,303.00
+O00961,C0063,o00961@example.com,2025-06-18,Inverter,4,524.02
+O00962,C0034,o00962@example.com,20 Jun 2025,Smart meter,6,606.56
+O00963,C0107,,6 Apr 2025,Battery pack,3,491.96
+O00964,C0149,o00964@example.com,13/05/2025,Solar panel,1,174.57
+O00965,C0014,o00965@example.com,03.12.25,Inverter,3,105.61
+O00966,C0148,o00966@example.com,2025-03-22,Inverter,3,535.54
+O00967,C0195,o00967@example.com,5 Dec 2025,Solar panel,1,357.99
+O00968,C0062,o00968@example.com,19 Dec 2025,Battery pack,3,492.92
+O00969,C0052,o00969@example.com,03.11.25,Cable set,2,95.84
+O00970,C0112,o00970@example.com,2025-12-25,Solar panel,8,123.18
+O00971,C0060,o00971@example.com,28.05.25,Mounting kit,4,885.44
+O00973,C0103,o00973@example.com,04/02/2025,Inverter,4,454.02
+O00972,C0089,o00972@example.com,2025-12-01,Inverter,1,395.71
+O00973,C0103,o00973@example.com,04/02/2025,Inverter,4,454.02
+O00974,C0157,o00974@example.com,2025-09-24,Solar panel,2,383.16
+O00975,C0149,o00975@example.com,2025-09-16,Solar panel,9,379.96
+O00976,C0192,o00976@example.com,24 Aug 2025,Mounting kit,4,587.20
+O00977,C0162,o00977@example.com,18.09.25,Inverter,8,658.67
+O00978,C0136,o00978@example.com,2025-10-15,Battery pack,5,613.78
+O00979,C0011,o00979@example.com,25 May 2025,Cable set,9,789.51
+O00980,C0128,o00980@example.com,2025-01-10,Mounting kit,6,329.68
+O00981,C0166,o00981@example.com,2025-05-26,Solar panel,4,369.17
+O00982,C0113,o00982@example.com,25 Jan 2025,Solar panel,3,752.32
+O00983,C0077,o00983@example.com,2025-10-03,Smart meter,6,131.95
+O00984,C0159,o00984@example.com,2025-03-01,Battery pack,5,303.71
+O00985,C0011,o00985@example.com,2025-01-02,Cable set,2,803.25
+O00986,C0080,o00986@example.com,2025-09-11,Mounting kit,7,571.32
+O00987,C0110,o00987@example.com,27 Dec 2025,Smart meter,4,564.09
+O00988,C0164,o00988@example.com,2025-06-09,Cable set,9,598.13
+O00989,C0034,o00989@example.com,21 May 2025,Smart meter,4,216.65
+O00990,C0075,o00990@example.com,15 Apr 2025,Smart meter,2,47.80
+O00991,C0065,o00991@example.com,12 Mar 2025,Solar panel,1,508.44
+O00992,C0137,o00992@example.com,20.11.25,Solar panel,4,31.35
+O00993,C0111,o00993@example.com,22/07/2025,Solar panel,9,851.11
+O00994,C0176,o00994@example.com,12.07.25,Solar panel,7,176.83
+O00995,C0143,o00995@example.com,4 Jan 2025,Smart meter,4,194.02
+O00996,C0081,o00996@example.com,2 Dec 2025,Solar panel,2,585.04
+O00997,C0182,o00997@example.com,28/01/2025,Inverter,1,56.99
+O00998,C0126,o00998@example.com,02.05.25,Solar panel,7,200.67
+O00999,C0065,o00999@example.com,2025-04-17,Solar panel,3,27.34
+O01000,C0180,o01000@example.com,2025-04-21,Inverter,8,711.42
