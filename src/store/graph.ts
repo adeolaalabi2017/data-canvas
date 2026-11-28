@@ -31,6 +31,21 @@ export function exampleGraph(): Graph {
   };
 }
 
+const CHOICES: Record<string, unknown[]> = {
+  mode: ['drop', 'fill'], order: ['dmy', 'mdy'], type: ['inner', 'left'], sample: [null, 'orders', 'customers'],
+};
+
+/** True when every saved setting has a type the node can work with. */
+function isUsable(config: object, defaults: object): boolean {
+  return Object.entries(defaults).every(([key, fallback]) => {
+    const value = (config as Record<string, unknown>)[key];
+    if (key in CHOICES) return CHOICES[key].includes(value);
+    if (key === 'fileId') return value === null || typeof value === 'string';
+    if (Array.isArray(fallback)) return Array.isArray(value) && value.every((item) => typeof item === 'string');
+    return typeof value === typeof fallback;
+  });
+}
+
 /** Reads a saved graph, falling back to the example when it is unusable. */
 export function restore(raw: string | null): Graph {
   try {
@@ -40,6 +55,7 @@ export function restore(raw: string | null): Graph {
         throw new Error('bad node');
       }
       const config = { ...registry[n.kind].defaults, ...n.config };
+      if (!isUsable(config, registry[n.kind].defaults)) throw new Error('bad config');
       // User files live only in memory, so they must be chosen again.
       if (n.kind === 'source' && !(config as Configs['source']).sample) (config as Configs['source']).fileId = null;
       return { ...n, config } as PipelineNode;

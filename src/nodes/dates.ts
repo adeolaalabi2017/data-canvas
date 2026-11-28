@@ -3,7 +3,9 @@ import { missingColumn } from './shared';
 import type { Configs, NodeDef } from './types';
 
 /** Formats for values that start with a four-digit year. */
-const YEAR_FIRST = ['%Y-%m-%d', '%Y-%m-%d %H:%M:%S', '%Y/%m/%d'];
+const YEAR_FIRST = ['%Y-%m-%d', '%Y/%m/%d'];
+/** A trailing time, with optional seconds, fraction and zone. The output is a date, so it is dropped. */
+const TIME_SUFFIX = '[T ][0-9]{1,2}:[0-9]{2}(:[0-9]{2}([.][0-9]+)?)?(Z|[+-][0-9]{2}(:?[0-9]{2})?)?$';
 // Two-digit year formats come first, otherwise "24" is read as the year 0024.
 const NAMED_MONTH = ['%d %b %y', '%d %b %Y', '%d %B %y', '%d %B %Y', '%b %d, %y', '%b %d, %Y', '%B %d, %y', '%B %d, %Y'];
 
@@ -13,9 +15,10 @@ function numericFormats(order: Configs['dates']['order']): string[] {
 }
 
 function isoDate(column: string, order: Configs['dates']['order']): string {
-  const attempt = (formats: string[]) =>
-    `coalesce(${formats.map((f) => `try_strptime(${column}, ${lit(f)})`).join(', ')})`;
-  const parsed = `CASE WHEN regexp_matches(${column}, '^[0-9]{4}') THEN ${attempt(YEAR_FIRST)} ELSE ${attempt([...numericFormats(order), ...NAMED_MONTH])} END`;
+  const attempt = (formats: string[], value = column) =>
+    `coalesce(${formats.map((f) => `try_strptime(${value}, ${lit(f)})`).join(', ')})`;
+  const withoutTime = `regexp_replace(${column}, ${lit(TIME_SUFFIX)}, '')`;
+  const parsed = `CASE WHEN regexp_matches(${column}, '^[0-9]{4}') THEN ${attempt(YEAR_FIRST, withoutTime)} ELSE ${attempt([...numericFormats(order), ...NAMED_MONTH])} END`;
   return `CASE WHEN year(${parsed}) >= 1000 THEN strftime(${parsed}, '%Y-%m-%d') END`;
 }
 

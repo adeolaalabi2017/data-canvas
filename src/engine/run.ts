@@ -20,7 +20,7 @@ export interface Preview {
   nulls: number[];
 }
 
-function assertReadable(bytes: Uint8Array) {
+function decode(bytes: Uint8Array): string {
   let decoded: string;
   try {
     decoded = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
@@ -28,17 +28,57 @@ function assertReadable(bytes: Uint8Array) {
     throw new Error('The file is not valid UTF-8 text');
   }
   if (!decoded.trim()) throw new Error('The file is empty');
+  return decoded;
+}
+
+/** The delimiter used most outside quotes on a line, if any. */
+function delimiterIn(line: string): string | undefined {
+  const bare = line.replace(/"(?:[^"]|"")*"/g, '');
+  const counted = [',', ';', '\t', '|'].map((d) => [d, bare.split(d).length - 1] as const);
+  const [delimiter, found] = counted.sort((a, b) => b[1] - a[1])[0];
+  return found ? delimiter : undefined;
+}
+
+const UNEVEN = 'Some rows do not have the same number of values as the header';
+
+/**
+ * Works out how to read the file. One short row makes the sniffer give up and return whole
+ * lines as a single column, so that outcome is checked against the header line.
+ */
+async function chooseReader(db: SqlExecutor, file: string, text: string): Promise<{ read: string; raw: string[] }> {
+  // skip = 0 stops the sniffer from discarding leading lines on its own.
+  const options = 'all_varchar = true, header = true, skip = 0';
+  const attempt = async (extra: string) => {
+    const read = `read_csv(${lit(file)}, ${options}${extra})`;
+    const described = await db.query(`DESCRIBE SELECT * FROM ${read}`);
+    return { read, raw: described.map((row) => String(row.column_name)) };
+  };
+
+  const sniffed = await attempt('');
+  if (sniffed.raw.length > 1) return sniffed;
+
+  const lines = text.split(/\r?\n/);
+  const first = lines.findIndex((line) => line.trim());
+  const delimiter = delimiterIn(lines[first]);
+  if (delimiter) {
+    // The scanner can only pad short rows around quoted line breaks when it is not parallel.
+    return attempt(`, delim = ${lit(delimiter)}, null_padding = true, parallel = false`).catch(() => {
+      throw new Error(UNEVEN);
+    });
+  }
+  const afterBlank = lines.slice(first + 2).find((line) => line.trim());
+  if (lines[first + 1]?.trim() === '' && afterBlank && delimiterIn(afterBlank)) {
+    throw new Error('The first line has one value but later rows have several. Remove any lines above the header');
+  }
+  return sniffed;
 }
 
 /** Reads a CSV into `src_<fileId>` and returns its column names. */
 export async function loadSource(db: SqlExecutor, fileId: string, bytes: Uint8Array): Promise<string[]> {
-  assertReadable(bytes);
+  const text = decode(bytes);
   const file = `${fileId}.csv`;
   await db.registerFile(file, bytes);
-  // skip = 0 stops the sniffer from discarding leading lines on its own.
-  const read = `read_csv(${lit(file)}, all_varchar = true, header = true, skip = 0)`;
-  const described = await db.query(`DESCRIBE SELECT * FROM ${read}`);
-  const raw = described.map((row) => String(row.column_name));
+  const { read, raw } = await chooseReader(db, file, text);
 
   const taken = new Set(raw.map((c) => c.toLowerCase()));
   const columns = raw.map((column) => {
@@ -61,6 +101,8 @@ export async function loadSource(db: SqlExecutor, fileId: string, bytes: Uint8Ar
 const result = (patch: Partial<NodeResult> & Pick<NodeResult, 'status'>): NodeResult => ({
   message: null, rows: null, unparsed: 0, columns: [], signature: '', ...patch,
 });
+
+const createView = (step: Step) => `CREATE OR REPLACE VIEW ${ident(step.view)} AS ${step.sql}`;
 
 const count = async (db: SqlExecutor, sql: string) => Number((await db.query(sql))[0].n);
 
@@ -89,7 +131,7 @@ export async function runPipeline(
     }
     try {
       // Always recreated: an abandoned run may have left a different definition behind.
-      await db.query(`CREATE OR REPLACE VIEW ${ident(step.view)} AS ${step.sql}`);
+      await db.query(createView(step));
       const cached = previous.get(step.nodeId);
       if (cached?.status === 'ok' && cached.signature === step.signature) {
         results.set(step.nodeId, cached);
@@ -128,4 +170,29 @@ export async function exportCsv(db: SqlExecutor, view: string, columns: string[]
     `COPY (SELECT ${select} FROM ${ident(view)} ORDER BY ${ROW_ID}) TO ${lit(file)} (HEADER true, DELIMITER ',')`,
   );
   return db.readFile(file);
+}
+
+/**
+ * Redefines the views up to this node from the given steps, then returns its step.
+ * An abandoned run can leave newer definitions behind, so reads never trust what is there.
+ */
+async function currentView(db: SqlExecutor, steps: Step[], nodeId: string): Promise<Step> {
+  const end = steps.findIndex((s) => s.nodeId === nodeId);
+  for (const [i, step] of steps.slice(0, end + 1).entries()) {
+    if (step.status !== 'ready') continue;
+    const created = db.query(createView(step));
+    // A broken step on another branch must not block this one; a broken ancestor still fails the read.
+    await (i === end ? created : created.catch(() => undefined));
+  }
+  return steps[end];
+}
+
+export async function previewStep(db: SqlExecutor, steps: Step[], nodeId: string): Promise<Preview> {
+  const step = await currentView(db, steps, nodeId);
+  return preview(db, step.view, step.columns);
+}
+
+export async function exportStep(db: SqlExecutor, steps: Step[], nodeId: string): Promise<Uint8Array> {
+  const step = await currentView(db, steps, nodeId);
+  return exportCsv(db, step.view, step.columns);
 }

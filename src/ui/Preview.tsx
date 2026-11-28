@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { preview, type Preview as PreviewData } from '../engine/run';
+import { previewStep, type Preview as PreviewData } from '../engine/run';
 import { useGraph } from '../store/graph';
 import { useRuntime } from '../store/runtime';
 import { useSteps } from './useSteps';
@@ -8,7 +8,8 @@ import { isCurrent, nodeTitle } from './view';
 export function Preview() {
   const { nodes, selectedId } = useGraph();
   const id = selectedId ?? nodes.find((n) => n.kind === 'output')?.id;
-  const step = useSteps().find((s) => s.nodeId === id);
+  const steps = useSteps();
+  const step = steps.find((s) => s.nodeId === id);
   const result = useRuntime((s) => (id ? s.results.get(id) : undefined));
   const withDb = useRuntime((s) => s.withDb);
   const ready = isCurrent(step, result);
@@ -18,13 +19,13 @@ export function Preview() {
   useEffect(() => {
     if (!signature) return;
     let stale = false;
-    withDb((db) => preview(db, step!.view, step!.columns))
+    withDb((db) => previewStep(db, steps, id!))
       .then((data) => !stale && setShown({ signature, data }))
       .catch((error: Error) => !stale && setShown({ signature, problem: error.message }));
     return () => {
       stale = true;
     };
-    // The signature covers the view and its columns.
+    // The signature covers everything upstream of this node.
   }, [signature, withDb]);
 
   const match = shown && shown.signature === signature ? shown : null;

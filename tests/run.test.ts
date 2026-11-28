@@ -2,8 +2,8 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import type { SqlExecutor } from '../src/engine/executor';
-import { exportCsv, loadSource, preview, runPipeline } from '../src/engine/run';
-import { viewName } from '../src/engine/compile';
+import { exportCsv, exportStep, loadSource, preview, previewStep, runPipeline } from '../src/engine/run';
+import { compile, viewName } from '../src/engine/compile';
 import { edge, graph, node } from './helpers';
 import { createNodeExecutor } from './nodeExecutor';
 
@@ -102,6 +102,33 @@ describe('pipeline', () => {
     expect(await runPipeline(db, await pipeline(), new Map(), () => true)).toBeNull();
   });
 
+  it('previews and exports the current settings after an abandoned run rebuilt the views', async () => {
+    const columns = await loadSource(db, 'superseded', text('a,b\n1,x\n2,\n3,y\n'));
+    const build = (mode: 'drop' | 'fill') =>
+      graph([node('s', 'source', { fileId: 'superseded', columns }), node('m', 'missing', { mode, fill: 'none' })], [edge('s', 'm')]);
+    await runPipeline(db, build('drop'), new Map(), never);
+    let checks = 0;
+    // Goes stale only after both views have been replaced.
+    expect(await runPipeline(db, build('fill'), new Map(), () => ++checks > 2)).toBeNull();
+    const steps = compile(build('drop'));
+    expect((await previewStep(db, steps, 'm')).rows).toEqual([['1', 'x'], ['3', 'y']]);
+    expect(new TextDecoder().decode(await exportStep(db, steps, 'm'))).toBe('a,b\n1,x\n3,y\n');
+  });
+
+  it.each([
+    '2024-04-03T10:22:00', '2024-04-03T10:22:00Z', '2024-04-03 10:22', '2024-04-03T10:22:00.123+01:00', '2024/04/03 10:22:00',
+  ])('reads the date-time %s', async (value) => {
+    const columns = await loadSource(db, 'stamp', text(`d\n${value}\n`));
+    await runPipeline(db, graph([node('s', 'source', { fileId: 'stamp', columns }), node('t', 'dates', { columns: ['d'] })], [edge('s', 't')]), new Map(), never);
+    expect((await preview(db, viewName('t'), columns)).rows).toEqual([['2024-04-03']]);
+  });
+
+  it('does not accept text after a date', async () => {
+    const columns = await loadSource(db, 'junk', text('d\n2024-04-03 soon\n'));
+    await runPipeline(db, graph([node('s', 'source', { fileId: 'junk', columns }), node('t', 'dates', { columns: ['d'] })], [edge('s', 't')]), new Map(), never);
+    expect((await preview(db, viewName('t'), columns)).rows).toEqual([[null]]);
+  });
+
   it('does not recount unchanged nodes', async () => {
     const g = await pipeline();
     const first = (await runPipeline(db, g, new Map(), never))!;
@@ -137,12 +164,25 @@ describe('loading files', () => {
     await expect(loadSource(db, 'latin', new Uint8Array([97, 10, 0xff, 0xfe, 10]))).rejects.toThrow('The file is not valid UTF-8 text');
   });
 
-  it('never silently drops rows that do not fit the header', async () => {
-    const ragged = 'report 2024\n\na,b\n1,2\n3,4\n';
-    const outcome = await loadSource(db, 'ragged', text(ragged)).then(
-      async () => Number((await db.query('SELECT count(*)::INTEGER AS n FROM src_ragged'))[0].n),
-      () => 'rejected' as const,
-    );
-    expect(outcome === 'rejected' || outcome >= 3).toBe(true);
+  it.each([',', ';', '\t', '|'])('keeps the columns when a row is short (delimiter %j)', async (d) => {
+    const body = [['a', 'b', 'c'], ['1', '2', '3'], ['4', '5', '6'], ['7', '8']].map((r) => r.join(d)).join('\n') + '\n';
+    expect(await loadSource(db, 'short', text(body))).toEqual(['a', 'b', 'c']);
+    const rows = await db.query('SELECT a, b, c FROM src_short ORDER BY __rid');
+    expect(rows.at(-1)).toEqual({ a: '7', b: '8', c: null });
+    expect(rows).toHaveLength(3);
+  });
+
+  it('handles a short row beside a quoted line break without losing either', async () => {
+    const columns = await loadSource(db, 'multi', text('a,b,c\n1,"two\nlines",3\n4,5,6\n7,8\n'));
+    expect(columns).toEqual(['a', 'b', 'c']);
+    expect(await db.query('SELECT b FROM src_multi ORDER BY __rid')).toEqual([{ b: 'two\nlines' }, { b: '5' }, { b: '8' }]);
+  });
+
+  it('keeps a single column whose quoted header contains a comma', async () => {
+    expect(await loadSource(db, 'one', text('"last, first"\n"Berg, Lars"\n'))).toEqual(['last, first']);
+  });
+
+  it('rejects title lines above the header instead of collapsing the columns', async () => {
+    await expect(loadSource(db, 'ragged', text('report 2024\n\na,b\n1,2\n3,4\n'))).rejects.toThrow('Remove any lines above the header');
   });
 });

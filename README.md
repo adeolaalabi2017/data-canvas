@@ -11,7 +11,7 @@ Each node becomes one DuckDB view (DuckDB-WASM), so every step can be previewed 
 | CSV source | Reads a file or a bundled sample. Values are trimmed and blanks become empty. |
 | Remove duplicates | Keeps the first row for each combination of the chosen columns. |
 | Missing values | Drops rows with empty values, or fills them. |
-| Standardize dates | Rewrites dates as `YYYY-MM-DD`. Unreadable values become empty and are counted. |
+| Standardize dates | Rewrites dates and date-times as `YYYY-MM-DD`. Unreadable values become empty and are counted. Two-digit years 69 to 99 mean 19xx; 00 to 68 mean 20xx. |
 | Join | Inner or left join of two inputs. Clashing right-hand columns get a `_right` suffix. |
 | Output | Downloads the result as CSV. |
 

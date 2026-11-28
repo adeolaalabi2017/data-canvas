@@ -83,7 +83,7 @@ export const useRuntime = create<RuntimeState>()((set, get) => ({
     const id = ++latestRun;
     const isStale = () => id !== latestRun;
     set({ running: true });
-    await get().withDb(async (database) => {
+    const task = get().withDb(async (database) => {
       if (isStale()) return;
       const graph = useGraph.getState();
       for (const node of graph.nodes) {
@@ -97,8 +97,13 @@ export const useRuntime = create<RuntimeState>()((set, get) => ({
         }
       }
       const results = await runPipeline(database, graph, get().results, isStale);
-      if (results) set({ results, running: false });
+      if (results) set({ results });
     });
+    try {
+      await task;
+    } finally {
+      if (!isStale()) set({ running: false });
+    }
   },
 }));
 

@@ -1,22 +1,21 @@
 import { useState } from 'react';
-import { compile } from '../../engine/compile';
-import { exportCsv } from '../../engine/run';
-import { useGraph } from '../../store/graph';
+import { exportStep } from '../../engine/run';
 import { useRuntime } from '../../store/runtime';
+import { useSteps } from '../../ui/useSteps';
 import { isCurrent } from '../../ui/view';
 import type { SettingsProps } from './types';
 
 export function OutputSettings({ nodeId, config, onChange }: SettingsProps<'output'>) {
-  const { nodes, edges } = useGraph();
+  const steps = useSteps();
   const { results, withDb } = useRuntime();
   const [problem, setProblem] = useState<string | null>(null);
-  const step = compile({ nodes, edges }).find((s) => s.nodeId === nodeId);
+  const step = steps.find((s) => s.nodeId === nodeId);
   const ready = isCurrent(step, results.get(nodeId));
 
   async function download() {
     setProblem(null);
     try {
-      const bytes = await withDb((db) => exportCsv(db, step!.view, step!.columns));
+      const bytes = await withDb((db) => exportStep(db, steps, nodeId));
       const url = URL.createObjectURL(new Blob([bytes.slice()], { type: 'text/csv' }));
       const name = config.fileName.trim();
       const link = Object.assign(document.createElement('a'), { href: url, download: /\.csv$/i.test(name) ? name : `${name}.csv` });

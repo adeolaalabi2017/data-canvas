@@ -7,6 +7,8 @@ h2 { font-size: 1.0625rem; font-weight: 550; letter-spacing: -0.01em; }
 ul { list-style: none; }
 :focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
 
+.recover { display: grid; justify-items: start; gap: 1rem; max-width: 32rem; margin: 15vh auto; padding: 1.5rem; background: var(--card); border-radius: var(--radius-card); }
+
 /* Controls */
 button, select, input { font: inherit; color: inherit; }
 button { cursor: pointer; background: var(--card); border: 1px solid var(--control-line); border-radius: var(--radius-pill); padding: 0.45rem 1rem; }

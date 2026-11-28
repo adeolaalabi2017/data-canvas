@@ -61,6 +61,20 @@ describe('graph store', () => {
     expect(restore(raw)).toEqual(exampleGraph());
   });
 
+  it.each([
+    { columns: null }, { columns: 'abc' }, { columns: [1] },
+  ])('falls back to the example for a dedupe saved as %j', (config) => {
+    const saved = { nodes: [{ id: 'd', kind: 'dedupe', position: { x: 0, y: 0 }, config }], edges: [] };
+    expect(restore(JSON.stringify(saved))).toEqual(exampleGraph());
+  });
+
+  it.each([
+    ['missing', { fill: 5 }], ['missing', { mode: 'explode' }], ['source', { sample: 'secrets' }], ['source', { fileId: 7 }],
+  ])('falls back to the example for a %s saved as %j', (kind, config) => {
+    const saved = { nodes: [{ id: 'n', kind, position: { x: 0, y: 0 }, config }], edges: [] };
+    expect(restore(JSON.stringify(saved))).toEqual(exampleGraph());
+  });
+
   it('saves changes', () => {
     const saved = new Map<string, string>();
     vi.stubGlobal('localStorage', { setItem: (k: string, v: string) => saved.set(k, v), getItem: () => null });
@@ -101,6 +115,13 @@ describe('runtime', () => {
     await useRuntime.getState().loadFile('orders', new File([], 'empty.csv'));
     useGraph.getState().reset();
     expect(useRuntime.getState().loadErrors).toEqual({});
+  });
+
+  it('stops showing as running when a run throws', async () => {
+    useGraph.getState().updateConfig<'dedupe'>('dedupe', { columns: null as unknown as string[] });
+    await expect(useRuntime.getState().run()).rejects.toThrow();
+    expect(useRuntime.getState().running).toBe(false);
+    useGraph.getState().reset();
   });
 
   it('reports a failed engine', async () => {
