@@ -4,12 +4,14 @@ import { loadSource, runPipeline, type NodeResult } from '../engine/run';
 import type { SampleName } from '../nodes/types';
 import { sampleConfig, useGraph } from './graph';
 
-type CreateExecutor = () => Promise<SqlExecutor>;
+type CreateExecutor = (onProgress: (fraction: number) => void) => Promise<SqlExecutor>;
 type FetchSample = (name: SampleName) => Promise<Uint8Array>;
 
 interface RuntimeState {
   engine: 'booting' | 'ready' | 'failed';
   engineError: string | null;
+  /** Share of the engine downloaded while booting; null before it starts and afterwards. */
+  download: number | null;
   running: boolean;
   results: Map<string, NodeResult>;
   /** File problems, by source node id. */
@@ -33,20 +35,21 @@ const loadedSamples = new Set<SampleName>();
 export const useRuntime = create<RuntimeState>()((set, get) => ({
   engine: 'booting',
   engineError: null,
+  download: null,
   running: false,
   results: new Map(),
   loadErrors: {},
 
   async init(createExecutor, fetchSample) {
-    set({ engine: 'booting', engineError: null });
+    set({ engine: 'booting', engineError: null, download: null });
     getSample = fetchSample;
     loadedSamples.clear();
     try {
-      db = await createExecutor();
-      set({ engine: 'ready', results: new Map() });
+      db = await createExecutor((download) => set({ download }));
+      set({ engine: 'ready', download: null, results: new Map() });
     } catch (error) {
       db = null;
-      set({ engine: 'failed', engineError: message(error) });
+      set({ engine: 'failed', download: null, engineError: message(error) });
     }
   },
 

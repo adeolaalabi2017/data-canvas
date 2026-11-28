@@ -5,6 +5,7 @@ import type { SampleName } from '../nodes/types';
 import { useGraph } from '../store/graph';
 import { useRuntime } from '../store/runtime';
 import { Canvas, FIT } from './Canvas';
+import { EngineProgress } from './EngineProgress';
 import { Inspector } from './Inspector';
 import { Palette } from './Palette';
 import { Preview } from './Preview';
@@ -79,7 +80,7 @@ function Workspace() {
     setTimeout(() => void fitView(FIT), 50);
   }
 
-  const status = engine === 'booting' ? 'Starting the data engine…' : engine === 'failed' ? 'The data engine failed to start' : running ? 'Running…' : 'Up to date';
+  const status = engine === 'booting' ? 'Loading the data engine…' : engine === 'failed' ? 'The data engine failed to start' : running ? 'Running…' : 'Up to date';
 
   return (
     <div className="app">
@@ -106,7 +107,7 @@ function Workspace() {
         <h2>Add a node</h2>
         <Palette onAdd={() => narrow && document.getElementById('palette-panel')?.hidePopover()} />
       </nav>
-      <main className="stage" aria-label="Pipeline canvas"><Canvas onNotice={setNotice} /></main>
+      <main className="stage" aria-label="Pipeline canvas"><Canvas onNotice={setNotice} /><EngineProgress /></main>
       <aside id="settings-panel" className="side right" popover={drawer} aria-label="Node settings">
         {narrow && <button type="button" className="close-drawer" popoverTarget="settings-panel" popoverTargetAction="hide">Close</button>}
         <Inspector />

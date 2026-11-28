@@ -82,6 +82,14 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--inset); 
 .node-note { margin-top: 0.45rem; color: var(--muted); overflow-wrap: anywhere; }
 .node-note.error { color: var(--danger); }
 
+/* Engine download */
+.engine-progress { position: absolute; z-index: 5; inset: auto 12px 12px; margin-inline: auto; max-width: 24rem; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 0.4rem 1rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); box-shadow: var(--float); padding: 0.85rem 1rem; }
+.engine-progress p:first-child { font-weight: 550; }
+.engine-progress strong { font-size: 1.75rem; font-weight: 450; line-height: 1; font-variant-numeric: tabular-nums; }
+.engine-progress strong span { font-size: 60%; color: var(--muted); }
+.engine-progress progress { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); }
+.engine-progress .hint { grid-column: 1 / -1; font-size: 0.8125rem; }
+
 /* Preview */
 .preview { grid-area: preview; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
 .preview header { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.75rem 1rem 0.5rem; }

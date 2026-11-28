@@ -3,6 +3,7 @@ import ehWorker from '@duckdb/duckdb-wasm/dist/duckdb-browser-eh.worker.js?url';
 import mvpWorker from '@duckdb/duckdb-wasm/dist/duckdb-browser-mvp.worker.js?url';
 import ehModule from '@duckdb/duckdb-wasm/dist/duckdb-eh.wasm?url';
 import mvpModule from '@duckdb/duckdb-wasm/dist/duckdb-mvp.wasm?url';
+import { fetchWithProgress } from './download';
 import type { SqlExecutor } from './executor';
 
 export type { SqlExecutor };
@@ -13,11 +14,18 @@ const BUNDLES: duckdb.DuckDBBundles = {
   eh: { mainModule: ehModule, mainWorker: ehWorker },
 };
 
-export async function createBrowserExecutor(): Promise<SqlExecutor> {
+export async function createBrowserExecutor(onProgress: (fraction: number) => void): Promise<SqlExecutor> {
   const bundle = await duckdb.selectBundle(BUNDLES);
   const worker = new Worker(bundle.mainWorker!);
   const db = new duckdb.AsyncDuckDB(new duckdb.VoidLogger(), worker);
-  await db.instantiate(bundle.mainModule, bundle.pthreadWorker);
+  // Downloaded here so progress can be shown; the worker then reads it from memory.
+  const size = bundle.mainModule === mvpModule ? __ENGINE_BYTES__.mvp : __ENGINE_BYTES__.eh;
+  const engine = URL.createObjectURL(await fetchWithProgress(bundle.mainModule, size, onProgress));
+  try {
+    await db.instantiate(engine, bundle.pthreadWorker);
+  } finally {
+    URL.revokeObjectURL(engine);
+  }
   const connection = await db.connect();
   // Extensions would be fetched from a third-party host; nothing may leave this origin.
   await connection.query('SET autoinstall_known_extensions = false');

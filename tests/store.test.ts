@@ -124,6 +124,19 @@ describe('runtime', () => {
     useGraph.getState().reset();
   });
 
+  it('tracks the engine download while booting', async () => {
+    const seen: unknown[] = [];
+    const { db } = await createNodeExecutor();
+    await useRuntime.getState().init(async (onProgress) => {
+      seen.push(useRuntime.getState().download);
+      onProgress(0.4);
+      seen.push(useRuntime.getState().download);
+      return db;
+    }, async (name) => sample(name));
+    expect(seen).toEqual([null, 0.4]);
+    expect(useRuntime.getState()).toMatchObject({ engine: 'ready', download: null });
+  });
+
   it('reports a failed engine', async () => {
     await useRuntime.getState().init(async () => { throw new Error('no wasm'); }, async () => new Uint8Array());
     expect(useRuntime.getState()).toMatchObject({ engine: 'failed', engineError: 'no wasm' });
