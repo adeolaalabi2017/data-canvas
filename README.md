@@ -1,5 +1,7 @@
 # Data Canvas
 
+**[Live demo](https://adeolaalabi2017.github.io/data-canvas/)**
+
 Clean CSV files with a visual pipeline that runs entirely in the browser. Raw files enter on the left, pass through cleaning nodes, and leave as a clean CSV. Your data is never uploaded.
 
 Each node becomes one DuckDB view (DuckDB-WASM), so every step can be previewed and its SQL read.
@@ -35,7 +37,8 @@ Other commands: `npm test`, `npm run typecheck`, `npm run build`, `npm run previ
 
 `npm run build` writes a static site to `dist/`. It needs no server code and no special headers.
 
-- Serve it from the root of a domain.
+- It expects the root of a domain. For a sub-path, build with `BASE_PATH=/your-path/`.
+- Pushes to `main` deploy to GitHub Pages through `.github/workflows/pages.yml`.
 - The DuckDB engine is about 35 MB (`eh`) or 41 MB (`mvp` fallback), roughly 8 to 9 MB when compressed. A visitor downloads only one. Some static hosts limit single files to 25 MB; check yours, and make sure it compresses `.wasm` files.
 
 ## Limits
