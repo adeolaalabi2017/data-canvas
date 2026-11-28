@@ -123,6 +123,12 @@ describe('pipeline', () => {
     expect((await preview(db, viewName('t'), columns)).rows).toEqual([['2024-04-03']]);
   });
 
+  it.each(['03/04/2024 10:22', '03.04.24 9:05:00', '3 April 2024 10:22'])('reads the day-first date-time %s', async (value) => {
+    const columns = await loadSource(db, 'local', text(`d\n${value}\n`));
+    await runPipeline(db, graph([node('s', 'source', { fileId: 'local', columns }), node('t', 'dates', { columns: ['d'] })], [edge('s', 't')]), new Map(), never);
+    expect((await preview(db, viewName('t'), columns)).rows).toEqual([['2024-04-03']]);
+  });
+
   it('does not accept text after a date', async () => {
     const columns = await loadSource(db, 'junk', text('d\n2024-04-03 soon\n'));
     await runPipeline(db, graph([node('s', 'source', { fileId: 'junk', columns }), node('t', 'dates', { columns: ['d'] })], [edge('s', 't')]), new Map(), never);

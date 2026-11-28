@@ -15,10 +15,10 @@ function numericFormats(order: Configs['dates']['order']): string[] {
 }
 
 function isoDate(column: string, order: Configs['dates']['order']): string {
-  const attempt = (formats: string[], value = column) =>
+  const value = `regexp_replace(${column}, ${lit(TIME_SUFFIX)}, '')`;
+  const attempt = (formats: string[]) =>
     `coalesce(${formats.map((f) => `try_strptime(${value}, ${lit(f)})`).join(', ')})`;
-  const withoutTime = `regexp_replace(${column}, ${lit(TIME_SUFFIX)}, '')`;
-  const parsed = `CASE WHEN regexp_matches(${column}, '^[0-9]{4}') THEN ${attempt(YEAR_FIRST, withoutTime)} ELSE ${attempt([...numericFormats(order), ...NAMED_MONTH])} END`;
+  const parsed = `CASE WHEN regexp_matches(${column}, '^[0-9]{4}') THEN ${attempt(YEAR_FIRST)} ELSE ${attempt([...numericFormats(order), ...NAMED_MONTH])} END`;
   return `CASE WHEN year(${parsed}) >= 1000 THEN strftime(${parsed}, '%Y-%m-%d') END`;
 }
 
