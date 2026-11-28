@@ -2,8 +2,12 @@ import { Handle, Position, type NodeProps } from '@xyflow/react';
 import { registry } from '../nodes/registry';
 import { useGraph } from '../store/graph';
 import { useRuntime } from '../store/runtime';
+import { NodeIcon } from './NodeIcon';
+import { useCountUp } from './useCountUp';
 import { useSteps } from './useSteps';
 import { isCurrent, nodeTitle } from './view';
+
+const PORT_TOP = 58;
 
 export function NodeCard({ id }: NodeProps) {
   const nodes = useGraph((s) => s.nodes);
@@ -11,6 +15,7 @@ export function NodeCard({ id }: NodeProps) {
   const loadError = useRuntime((s) => s.loadErrors[id]);
   const step = useSteps().find((s) => s.nodeId === id);
   const node = nodes.find((n) => n.id === id);
+  const rows = useCountUp(isCurrent(step, result) ? result!.rows : null);
   if (!node || !step) return null;
 
   const def = registry[node.kind];
@@ -23,20 +28,26 @@ export function NodeCard({ id }: NodeProps) {
     <div className="node" data-state={failed ? 'error' : current ? 'ok' : 'idle'}>
       {Array.from({ length: def.inputs }, (_, port) => (
         <Handle key={port} id={`in-${port}`} type="target" position={Position.Left}
-          style={def.inputs > 1 ? { top: port === 0 ? '32%' : '72%' } : undefined}
+          // Fixed heights keep wires level even when one card is taller.
+          style={{ top: def.inputs > 1 ? (port === 0 ? 40 : 80) : PORT_TOP }}
           aria-label={def.inputs > 1 ? (port === 0 ? 'Left input' : 'Right input') : 'Input'} />
       ))}
-      {title !== def.label && <p className="node-kind">{def.label}</p>}
-      <p className="node-title">{title}</p>
+      <div className="node-head">
+        <NodeIcon kind={node.kind} />
+        <div>
+          {title !== def.label && <p className="node-kind">{def.label}</p>}
+          <p className="node-title">{title}</p>
+        </div>
+      </div>
       {note ? (
         <p className={failed ? 'node-note error' : 'node-note'}>{note}</p>
       ) : (
         <p className="node-rows">
-          <strong>{current ? result!.rows!.toLocaleString('en') : '…'}</strong> <span>rows</span>
+          <strong>{rows === null ? '…' : rows.toLocaleString('en')}</strong> <span>rows</span>
           {current && result!.unparsed > 0 && <span className="flag">{result!.unparsed} unreadable dates</span>}
         </p>
       )}
-      {node.kind !== 'output' && <Handle id="out" type="source" position={Position.Right} aria-label="Output" />}
+      {node.kind !== 'output' && <Handle id="out" type="source" position={Position.Right} style={{ top: PORT_TOP }} aria-label="Output" />}
     </div>
   );
 }

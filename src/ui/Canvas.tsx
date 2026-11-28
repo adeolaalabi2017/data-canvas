@@ -6,11 +6,12 @@ import { registry } from '../nodes/registry';
 import { useGraph } from '../store/graph';
 import { useRuntime } from '../store/runtime';
 import { NodeCard } from './NodeCard';
+import { useLinger } from './useLinger';
 import { nodeTitle } from './view';
 
 export const KIND_DRAG_TYPE = 'application/x-node-kind';
 const nodeTypes = { step: NodeCard };
-export const FIT = { padding: '6%', maxZoom: 1 } as const;
+export const FIT = { padding: '3%', maxZoom: 1 } as const;
 
 // Merging over the previous objects keeps the sizes React Flow measured.
 const toFlowNodes = (nodes: PipelineNode[], selectedId: string | null, previous: Node[]): Node[] =>
@@ -30,6 +31,7 @@ export function Canvas({ onNotice }: { onNotice(message: string): void }) {
   const { nodes, edges, selectedId, move, select, removeNode, removeEdge, connect, addNode } = useGraph();
   const { screenToFlowPosition, fitView } = useReactFlow();
   const surface = useRef<HTMLDivElement>(null);
+  const flowing = useLinger(useRuntime((s) => s.running), 900);
 
   // Keep the whole pipeline in view when the canvas changes size.
   useEffect(() => {
@@ -80,7 +82,7 @@ export function Canvas({ onNotice }: { onNotice(message: string): void }) {
   }
 
   return (
-    <div className="canvas" ref={surface} onDrop={onDrop} onDragOver={(e) => e.preventDefault()}>
+    <div className="canvas" data-flowing={flowing || undefined} ref={surface} onDrop={onDrop} onDragOver={(e) => e.preventDefault()}>
       <ReactFlow
         nodes={flowNodes}
         edges={flowEdges}

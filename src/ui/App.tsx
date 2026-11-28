@@ -10,6 +10,7 @@ import { Inspector } from './Inspector';
 import { Palette } from './Palette';
 import { Preview } from './Preview';
 import { ThemeSelect } from './ThemeSelect';
+import { useCountUp } from './useCountUp';
 import { useNarrow } from './useNarrow';
 import { useSteps } from './useSteps';
 import { isCurrent } from './view';
@@ -51,12 +52,15 @@ function Totals() {
       const result = results.get(n.id);
       return isCurrent(steps.find((s) => s.nodeId === n.id), result) ? result!.rows! : null;
     });
-    return counts.length && counts.every((c) => c !== null) ? counts.reduce<number>((a, b) => a + b!, 0).toLocaleString('en') : '–';
+    return counts.length && counts.every((c) => c !== null) ? counts.reduce<number>((a, b) => a + b!, 0) : null;
   };
+  const format = (n: number | null) => (n === null ? '–' : n.toLocaleString('en'));
+  const rowsIn = useCountUp(total('source'));
+  const rowsOut = useCountUp(total('output'));
   return (
     <dl className="totals">
-      <div><dt>Rows in</dt><dd>{total('source')}</dd></div>
-      <div><dt>Rows out</dt><dd>{total('output')}</dd></div>
+      <div><dt>Rows in</dt><dd>{format(rowsIn)}</dd></div>
+      <div><dt>Rows out</dt><dd>{format(rowsOut)}</dd></div>
     </dl>
   );
 }
@@ -86,7 +90,7 @@ function Workspace() {
     <div className="app">
       <header className="topbar">
         <h1>Data Canvas</h1>
-        <p className="status" role="status">{status}</p>
+        <p className="status" role="status" data-state={engine === 'ready' ? (running ? 'busy' : 'ready') : engine === 'failed' ? 'failed' : 'busy'}>{status}</p>
         <Totals />
         {narrow && (
           <div className="row">

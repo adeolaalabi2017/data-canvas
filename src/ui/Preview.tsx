@@ -40,7 +40,7 @@ export function Preview() {
         {data && <p>First {data.rows.length.toLocaleString('en')} of {result!.rows!.toLocaleString('en')} rows</p>}
       </header>
       {message ? <p className="hint">{message}</p> : (
-        <div className="table-scroll" tabIndex={0} role="region" aria-label="Preview rows">
+        <div key={id} className="table-scroll" tabIndex={0} role="region" aria-label="Preview rows">
           <table>
             <thead>
               <tr>

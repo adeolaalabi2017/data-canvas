@@ -7,7 +7,17 @@ export function ThemeSelect() {
   const [scheme, setScheme] = useState<Scheme>(() => schemeFor(meta().content));
 
   useEffect(() => {
+    if (meta().content === scheme) return;
+    // Without this every colour transition fires at once and the switch smears.
+    const root = document.documentElement;
+    root.classList.add('theme-switching');
     meta().content = scheme;
+    void root.offsetHeight;
+    const frame = requestAnimationFrame(() => root.classList.remove('theme-switching'));
+    return () => {
+      cancelAnimationFrame(frame);
+      root.classList.remove('theme-switching');
+    };
   }, [scheme]);
 
   useEffect(() => {

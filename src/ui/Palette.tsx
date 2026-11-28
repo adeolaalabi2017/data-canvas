@@ -3,6 +3,7 @@ import { registry } from '../nodes/registry';
 import type { NodeKind } from '../nodes/types';
 import { useGraph } from '../store/graph';
 import { KIND_DRAG_TYPE } from './Canvas';
+import { NodeIcon } from './NodeIcon';
 
 const HELP: Record<NodeKind, string> = {
   source: 'Bring in a file',
@@ -31,6 +32,7 @@ export function Palette({ onAdd }: { onAdd(): void }) {
         <li key={kind}>
           <button type="button" draggable onClick={() => add(kind)}
             onDragStart={(e) => e.dataTransfer.setData(KIND_DRAG_TYPE, kind)}>
+            <NodeIcon kind={kind} />
             <strong>{registry[kind].label}</strong>
             <span>{HELP[kind]}</span>
           </button>
