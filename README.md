@@ -45,6 +45,7 @@ Other commands: `npm test`, `npm run typecheck`, `npm run build`, `npm run previ
 
 - Files must be UTF-8 text with a header row.
 - Data is held in browser memory, so very large files will fail.
+- The engine is kept in the browser cache, so later visits skip the download until its version changes. The page itself still needs a connection.
 - The pipeline is saved in the browser. Your files are not: after a reload, choose them again.
 - Exported values are not escaped against spreadsheet formulas. Take care when opening output from untrusted files in a spreadsheet.
 

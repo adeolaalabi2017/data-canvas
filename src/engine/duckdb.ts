@@ -3,7 +3,7 @@ import ehWorker from '@duckdb/duckdb-wasm/dist/duckdb-browser-eh.worker.js?url';
 import mvpWorker from '@duckdb/duckdb-wasm/dist/duckdb-browser-mvp.worker.js?url';
 import ehModule from '@duckdb/duckdb-wasm/dist/duckdb-eh.wasm?url';
 import mvpModule from '@duckdb/duckdb-wasm/dist/duckdb-mvp.wasm?url';
-import { fetchWithProgress } from './download';
+import { loadEngine } from './engineCache';
 import type { SqlExecutor } from './executor';
 
 export type { SqlExecutor };
@@ -18,9 +18,9 @@ export async function createBrowserExecutor(onProgress: (fraction: number) => vo
   const bundle = await duckdb.selectBundle(BUNDLES);
   const worker = new Worker(bundle.mainWorker!);
   const db = new duckdb.AsyncDuckDB(new duckdb.VoidLogger(), worker);
-  // Downloaded here so progress can be shown; the worker then reads it from memory.
+  // Loaded here so it can be cached and show progress; the worker then reads it from memory.
   const size = bundle.mainModule === mvpModule ? __ENGINE_BYTES__.mvp : __ENGINE_BYTES__.eh;
-  const engine = URL.createObjectURL(await fetchWithProgress(bundle.mainModule, size, onProgress));
+  const engine = URL.createObjectURL(await loadEngine(bundle.mainModule, size, onProgress));
   try {
     await db.instantiate(engine, bundle.pthreadWorker);
   } finally {
