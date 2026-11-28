@@ -1,12 +1,16 @@
 import type { CompareAs, Decimal } from './values';
 
-export type NodeKind = 'source' | 'dedupe' | 'missing' | 'dates' | 'join' | 'output' | 'filter' | 'sort';
+export type NodeKind = 'source' | 'dedupe' | 'missing' | 'dates' | 'join' | 'output' | 'filter' | 'sort' | 'summarize';
 export type Test = 'is' | 'is_not' | 'contains' | 'empty' | 'not_empty' | 'gt' | 'gte' | 'lt' | 'lte';
 export interface Condition {
   column: string;
   test: Test;
   value: string;
   as: CompareAs;
+}
+export interface Measure {
+  fn: 'rows' | 'count' | 'sum' | 'avg' | 'min' | 'max';
+  column: string;
 }
 export type SampleName = 'orders' | 'customers';
 
@@ -20,6 +24,7 @@ export interface Configs {
   join: { type: 'inner' | 'left'; leftKey: string; rightKey: string };
   output: { fileName: string };
   filter: { conditions: Condition[]; match: 'all' | 'any'; decimal: Decimal };
+  summarize: { groups: string[]; dateColumn: string; period: 'day' | 'week' | 'month'; measures: Measure[]; decimal: Decimal };
   sort: { column: string; as: CompareAs; direction: 'asc' | 'desc'; limit: number | null; decimal: Decimal };
 }
 

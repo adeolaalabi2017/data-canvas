@@ -15,6 +15,8 @@ const PATHS: Record<NodeKind, string> = {
   filter: 'M4 5h16l-6 7v6l-4 2v-8z',
   // Bars of falling length.
   sort: 'M4 7h16M4 12h11M4 17h6',
+  // A sigma.
+  summarize: 'M17 6V4H6l7 8-7 8h11v-2',
   // A download arrow.
   output: 'M12 4v11M7 11l5 5 5-5M5 20h14',
 };

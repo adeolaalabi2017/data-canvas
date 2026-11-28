@@ -98,3 +98,76 @@ describe('sort', () => {
     expect((await chain(list, node('o', 'sort'))).result.message).toBe('Choose a column');
   });
 });
+
+type Measure = { fn: 'rows' | 'count' | 'sum' | 'avg' | 'min' | 'max'; column: string };
+const m = (fn: Measure['fn'], column = ''): Measure => ({ fn, column });
+const group = (config: Record<string, unknown>) => node('g', 'summarize', config as never);
+
+describe('summarize', () => {
+  const sales = 'k,v\nb,0.1\nb,0.2\na,1\na,2\na,2\na,\nc,oops\n';
+
+  it('sums exactly, averages to six places and orders groups by key', async () => {
+    const out = await chain(sales, group({ groups: ['k'], measures: [m('rows'), m('count', 'v'), m('sum', 'v'), m('avg', 'v'), m('min', 'v'), m('max', 'v')] }));
+    expect(out.result.columns).toEqual(['k', 'rows', 'count_v', 'sum_v', 'avg_v', 'min_v', 'max_v']);
+    expect(out.rows).toEqual([
+      ['a', '4', '3', '5', '1.666667', '1', '2'],
+      ['b', '2', '2', '0.3', '0.15', '0.1', '0.2'],
+      ['c', '1', '1', null, null, null, null],
+    ]);
+    expect(out.result.unparsed).toBe(1);
+  });
+
+  it('keeps very large and very small averages in plain digits', async () => {
+    expect((await chain('v\n12345678901234.56\n', group({ measures: [m('avg', 'v')] }))).rows).toEqual([['12345678901234.56']]);
+    expect((await chain('v\n0.000001\n', group({ measures: [m('avg', 'v')] }))).rows).toEqual([['0.000001']]);
+  });
+
+  it('rounds negative averages away from zero and keeps their sign', async () => {
+    expect((await chain('v\n-1\n-2\n-2\n', group({ measures: [m('avg', 'v')] }))).rows).toEqual([['-1.666667']]);
+    expect((await chain('v\n-0.5\n0\n', group({ measures: [m('avg', 'v')] }))).rows).toEqual([['-0.25']]);
+    expect((await chain('v\n-0.0000001\n', group({ measures: [m('avg', 'v')] }))).rows).toEqual([['0']]);
+  });
+
+  it('gives one total row for empty input: no rows counted, empty sum', async () => {
+    const out = await chain('v\n1\n', where([c('v', 'is', '2')]), group({ measures: [m('rows'), m('sum', 'v')] }));
+    expect(out.rows).toEqual([['0', null]]);
+  });
+
+  it.each([
+    ['week', [['2025-02-24', '1'], ['2025-03-03', '1'], [null, '1']]],
+    ['month', [['2025-03', '2'], [null, '1']]],
+    ['day', [['2025-03-02', '1'], ['2025-03-03', '1'], [null, '1']]],
+  ])('groups dates by %s and counts unreadable ones', async (period, expected) => {
+    const out = await chain('d\n2025-03-03\n2025-03-02\nsoon\n', group({ groups: ['d'], dateColumn: 'd', period, measures: [m('rows')] }));
+    expect(out.result.columns).toEqual([`d_${period}`, 'rows']);
+    expect(out.rows).toEqual(expected);
+    expect(out.result.unparsed).toBe(1);
+  });
+
+  it('keeps comma decimals right through summarize and sort', async () => {
+    const out = await chain('k;v\nx;1,5\ny;10\nz;2,25\nx;0,25\n',
+      group({ groups: ['k'], measures: [m('sum', 'v')], decimal: 'comma' }),
+      node('o', 'sort', { column: 'sum_v', as: 'number', direction: 'asc', decimal: 'comma' }));
+    expect(out.rows).toEqual([['x', '1,75'], ['z', '2,25'], ['y', '10']]);
+  });
+
+  it('keeps every column when names collide', async () => {
+    const out = await chain('rows,SUM_a,a\nk,x,2\n', group({ groups: ['rows', 'SUM_a'], measures: [m('rows'), m('sum', 'a'), m('sum', 'a')] }));
+    expect(out.result.columns).toEqual(['rows', 'SUM_a', 'rows_2', 'sum_a_2', 'sum_a_3']);
+    expect(out.rows).toEqual([['k', 'x', '1', '2', '2']]);
+  });
+
+  it('counts unreadable values once per column', async () => {
+    const out = await chain('v\noops\n', group({ measures: [m('sum', 'v'), m('avg', 'v')] }));
+    expect(out.result.unparsed).toBe(1);
+  });
+
+  it.each([
+    [{}, 'Add a calculation'],
+    [{ measures: [m('sum')] }, 'Choose a column for each calculation'],
+    [{ measures: [m('sum', 'zz')] }, 'Column "zz" not found'],
+    [{ groups: ['zz'], measures: [m('rows')] }, 'Column "zz" not found'],
+  ])('explains %j', async (config, message) => {
+    expect((await chain('a\n1\n', group(config))).result.message).toBe(message);
+  });
+});
