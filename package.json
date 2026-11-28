@@ -14,7 +14,7 @@
   "dependencies": {
     "@duckdb/duckdb-wasm": "1.33.1-dev57.0",
     "@xyflow/react": "13.0.3",
-    "react": "19.3.1",
+    "react": "19.3.0",
     "react-dom": "19.3.0",
     "zustand": "5.1.0"
   },

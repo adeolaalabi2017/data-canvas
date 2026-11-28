@@ -1,0 +1,108 @@
+import { ReactFlowProvider, useReactFlow } from '@xyflow/react';
+import { useEffect, useState } from 'react';
+import { createBrowserExecutor } from '../engine/duckdb';
+import type { SampleName } from '../nodes/types';
+import { useGraph } from '../store/graph';
+import { useRuntime } from '../store/runtime';
+import { Canvas } from './Canvas';
+import { Inspector } from './Inspector';
+import { Palette } from './Palette';
+import { Preview } from './Preview';
+import { useSteps } from './useSteps';
+import { isCurrent } from './view';
+
+async function fetchSample(name: SampleName) {
+  const response = await fetch(`${import.meta.env.BASE_URL}samples/${name}.csv`);
+  if (!response.ok) throw new Error(`Could not load the ${name} sample (${response.status})`);
+  return new Uint8Array(await response.arrayBuffer());
+}
+
+let booted = false;
+
+/** Boots the engine once and reruns the pipeline shortly after it changes. */
+function useEngine() {
+  const engine = useRuntime((s) => s.engine);
+  // Positions are left out: moving a node does not change the data.
+  const shape = useGraph((s) => JSON.stringify([s.nodes.map((n) => [n.id, n.kind, n.config]), s.edges]));
+
+  useEffect(() => {
+    if (booted) return;
+    booted = true;
+    void useRuntime.getState().init(createBrowserExecutor, fetchSample);
+  }, []);
+
+  useEffect(() => {
+    if (engine !== 'ready') return;
+    const timer = setTimeout(() => void useRuntime.getState().run(), 250);
+    return () => clearTimeout(timer);
+  }, [engine, shape]);
+}
+
+function Totals() {
+  const nodes = useGraph((s) => s.nodes);
+  const results = useRuntime((s) => s.results);
+  const steps = useSteps();
+  const total = (kind: 'source' | 'output') => {
+    const wanted = nodes.filter((n) => n.kind === kind);
+    const counts = wanted.map((n) => {
+      const result = results.get(n.id);
+      return isCurrent(steps.find((s) => s.nodeId === n.id), result) ? result!.rows! : null;
+    });
+    return counts.length && counts.every((c) => c !== null) ? counts.reduce<number>((a, b) => a + b!, 0).toLocaleString('en') : '–';
+  };
+  return (
+    <dl className="totals">
+      <div><dt>Rows in</dt><dd>{total('source')}</dd></div>
+      <div><dt>Rows out</dt><dd>{total('output')}</dd></div>
+    </dl>
+  );
+}
+
+function Workspace() {
+  useEngine();
+  const { engine, engineError, running } = useRuntime();
+  const { fitView } = useReactFlow();
+  const [notice, setNotice] = useState('');
+
+  useEffect(() => {
+    if (!notice) return;
+    const timer = setTimeout(() => setNotice(''), 5000);
+    return () => clearTimeout(timer);
+  }, [notice]);
+
+  function reset() {
+    useGraph.getState().reset();
+    setTimeout(() => void fitView({ padding: 0.15, maxZoom: 1 }), 50);
+  }
+
+  const status = engine === 'booting' ? 'Starting the data engine…' : engine === 'failed' ? 'The data engine failed to start' : running ? 'Running…' : 'Up to date';
+
+  return (
+    <div className="app">
+      <header className="topbar">
+        <h1>Data Canvas</h1>
+        <p className="status" role="status">{status}</p>
+        <Totals />
+        <button type="button" onClick={reset}>Reset demo</button>
+      </header>
+      {engine === 'failed' && (
+        <p className="banner error" role="alert">
+          The data engine could not start: {engineError}. Reload the page, or try a current browser with WebAssembly enabled.
+        </p>
+      )}
+      <nav className="side left" aria-label="Add nodes"><h2>Add a node</h2><Palette onAdd={() => undefined} /></nav>
+      <main className="stage" aria-label="Pipeline canvas"><Canvas onNotice={setNotice} /></main>
+      <aside className="side right" aria-label="Node settings"><Inspector /></aside>
+      <Preview />
+      <p className="notice" role="alert">{notice}</p>
+    </div>
+  );
+}
+
+export function App() {
+  return (
+    <ReactFlowProvider>
+      <Workspace />
+    </ReactFlowProvider>
+  );
+}

@@ -1,17 +1,26 @@
 import { create } from 'zustand';
 import { connectionError, type Graph, type PipelineNode } from '../engine/graph';
 import { registry } from '../nodes/registry';
-import type { Configs, NodeKind } from '../nodes/types';
+import type { Configs, NodeKind, SampleName } from '../nodes/types';
 
 export const STORAGE_KEY = 'data-canvas:v1';
 type Position = { x: number; y: number };
+
+export const SAMPLE_COLUMNS: Record<SampleName, string[]> = {
+  orders: ['order_id', 'customer_id', 'email', 'order_date', 'product', 'quantity', 'amount'],
+  customers: ['customer_id', 'name', 'city', 'segment'],
+};
+
+export const sampleConfig = (name: SampleName): Configs['source'] => ({
+  fileId: `sample_${name}`, fileName: `${name}.csv`, sample: name, columns: [...SAMPLE_COLUMNS[name]],
+});
 
 export function exampleGraph(): Graph {
   const wire = (source: string, target: string, port = 0) => ({ id: `${source}>${target}:${port}`, source, target, port });
   return {
     nodes: [
-      { id: 'orders', kind: 'source', position: { x: 0, y: 0 }, config: { fileId: 'sample_orders', fileName: 'orders.csv', sample: 'orders', columns: ['order_id', 'customer_id', 'email', 'order_date', 'product', 'quantity', 'amount'] } },
-      { id: 'customers', kind: 'source', position: { x: 520, y: 220 }, config: { fileId: 'sample_customers', fileName: 'customers.csv', sample: 'customers', columns: ['customer_id', 'name', 'city', 'segment'] } },
+      { id: 'orders', kind: 'source', position: { x: 0, y: 0 }, config: sampleConfig('orders') },
+      { id: 'customers', kind: 'source', position: { x: 520, y: 220 }, config: sampleConfig('customers') },
       { id: 'dedupe', kind: 'dedupe', position: { x: 260, y: 0 }, config: { columns: [] } },
       { id: 'missing', kind: 'missing', position: { x: 520, y: 0 }, config: { columns: ['email'], mode: 'drop', fill: '' } },
       { id: 'dates', kind: 'dates', position: { x: 780, y: 0 }, config: { columns: ['order_date'], order: 'dmy' } },

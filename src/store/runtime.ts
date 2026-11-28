@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import type { SqlExecutor } from '../engine/executor';
 import { loadSource, runPipeline, type NodeResult } from '../engine/run';
 import type { SampleName } from '../nodes/types';
-import { useGraph } from './graph';
+import { sampleConfig, useGraph } from './graph';
 
 type CreateExecutor = () => Promise<SqlExecutor>;
 type FetchSample = (name: SampleName) => Promise<Uint8Array>;
@@ -75,10 +75,7 @@ export const useRuntime = create<RuntimeState>()((set, get) => ({
   useSample(nodeId, name) {
     const { [nodeId]: _cleared, ...others } = get().loadErrors;
     set({ loadErrors: others });
-    const example = name === 'orders'
-      ? ['order_id', 'customer_id', 'email', 'order_date', 'product', 'quantity', 'amount']
-      : ['customer_id', 'name', 'city', 'segment'];
-    useGraph.getState().updateConfig<'source'>(nodeId, { fileId: `sample_${name}`, fileName: `${name}.csv`, sample: name, columns: example });
+    useGraph.getState().updateConfig<'source'>(nodeId, sampleConfig(name));
   },
 
   async run() {
