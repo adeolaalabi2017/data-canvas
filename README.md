@@ -6,6 +6,8 @@ Clean CSV files with a visual pipeline that runs entirely in the browser. Raw fi
 
 Each node becomes one DuckDB view (DuckDB-WASM), so every step can be previewed and its SQL read.
 
+![The Data Canvas pipeline: two CSV sources pass through cleaning nodes and a join, with a settings panel and a table preview](docs/screenshot.png)
+
 ## Nodes
 
 | Node | What it does |
@@ -59,3 +61,7 @@ src/ui       canvas, panels and styles
 ```
 
 To add a node, create its definition in `src/nodes`, register it, and add a settings form.
+
+## License
+
+[MIT](LICENSE). The sample data is generated and describes no real people.
