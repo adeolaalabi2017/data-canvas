@@ -1,0 +1,25 @@
+/* Architectural calm: sage page, white cards, olive accent, yellow highlight. */
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#e4e6e1, #121510);
+  --card: light-dark(#ffffff, #1b1f18);
+  --inset: light-dark(#f2f3ef, #242a20);
+  --line: light-dark(#d5d8ce, #343b2e);
+  --control-line: light-dark(#848b7a, #6d7664);
+  --ink: light-dark(#1b2016, #eef1e9);
+  --muted: light-dark(#535a4c, #a9b19f);
+  /* The brand olive, for borders, handles and large marks. */
+  --accent: light-dark(#5a8a3c, #8fc46a);
+  /* Darker in light mode so text and button labels meet AA. */
+  --accent-strong: light-dark(#46702c, #a3d67f);
+  --on-accent: light-dark(#ffffff, #11180c);
+  --highlight: #f2c94c;
+  --on-highlight: #2a2206;
+  --danger: light-dark(#a3301a, #ff9d87);
+  --radius-card: 16px;
+  --radius-input: 10px;
+  --radius-pill: 999px;
+  --float: 0 8px 28px light-dark(rgb(27 32 22 / 0.16), rgb(0 0 0 / 0.5));
+}
+:root:has(> head > meta[name='color-scheme'][content='dark']) { color-scheme: dark; }
+:root:has(> head > meta[name='color-scheme'][content='light']) { color-scheme: light; }

@@ -20,12 +20,12 @@ export function exampleGraph(): Graph {
   return {
     nodes: [
       { id: 'orders', kind: 'source', position: { x: 0, y: 0 }, config: sampleConfig('orders') },
-      { id: 'customers', kind: 'source', position: { x: 520, y: 220 }, config: sampleConfig('customers') },
-      { id: 'dedupe', kind: 'dedupe', position: { x: 260, y: 0 }, config: { columns: [] } },
-      { id: 'missing', kind: 'missing', position: { x: 520, y: 0 }, config: { columns: ['email'], mode: 'drop', fill: '' } },
-      { id: 'dates', kind: 'dates', position: { x: 780, y: 0 }, config: { columns: ['order_date'], order: 'dmy' } },
-      { id: 'join', kind: 'join', position: { x: 1040, y: 100 }, config: { type: 'inner', leftKey: 'customer_id', rightKey: 'customer_id' } },
-      { id: 'output', kind: 'output', position: { x: 1300, y: 100 }, config: { fileName: 'clean_orders.csv' } },
+      { id: 'customers', kind: 'source', position: { x: 570, y: 190 }, config: sampleConfig('customers') },
+      { id: 'dedupe', kind: 'dedupe', position: { x: 190, y: 0 }, config: { columns: [] } },
+      { id: 'missing', kind: 'missing', position: { x: 380, y: 0 }, config: { columns: ['email'], mode: 'drop', fill: '' } },
+      { id: 'dates', kind: 'dates', position: { x: 570, y: 0 }, config: { columns: ['order_date'], order: 'dmy' } },
+      { id: 'join', kind: 'join', position: { x: 780, y: 90 }, config: { type: 'inner', leftKey: 'customer_id', rightKey: 'customer_id' } },
+      { id: 'output', kind: 'output', position: { x: 990, y: 90 }, config: { fileName: 'clean_orders.csv' } },
     ],
     edges: [wire('orders', 'dedupe'), wire('dedupe', 'missing'), wire('missing', 'dates'), wire('dates', 'join'), wire('customers', 'join', 1), wire('join', 'output')],
   };

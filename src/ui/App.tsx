@@ -4,10 +4,12 @@ import { createBrowserExecutor } from '../engine/duckdb';
 import type { SampleName } from '../nodes/types';
 import { useGraph } from '../store/graph';
 import { useRuntime } from '../store/runtime';
-import { Canvas } from './Canvas';
+import { Canvas, FIT } from './Canvas';
 import { Inspector } from './Inspector';
 import { Palette } from './Palette';
 import { Preview } from './Preview';
+import { ThemeSelect } from './ThemeSelect';
+import { useNarrow } from './useNarrow';
 import { useSteps } from './useSteps';
 import { isCurrent } from './view';
 
@@ -63,6 +65,8 @@ function Workspace() {
   const { engine, engineError, running } = useRuntime();
   const { fitView } = useReactFlow();
   const [notice, setNotice] = useState('');
+  const narrow = useNarrow();
+  const drawer = narrow ? ('auto' as const) : undefined;
 
   useEffect(() => {
     if (!notice) return;
@@ -72,7 +76,7 @@ function Workspace() {
 
   function reset() {
     useGraph.getState().reset();
-    setTimeout(() => void fitView({ padding: 0.15, maxZoom: 1 }), 50);
+    setTimeout(() => void fitView(FIT), 50);
   }
 
   const status = engine === 'booting' ? 'Starting the data engine…' : engine === 'failed' ? 'The data engine failed to start' : running ? 'Running…' : 'Up to date';
@@ -83,6 +87,13 @@ function Workspace() {
         <h1>Data Canvas</h1>
         <p className="status" role="status">{status}</p>
         <Totals />
+        {narrow && (
+          <div className="row">
+            <button type="button" popoverTarget="palette-panel">Add node</button>
+            <button type="button" popoverTarget="settings-panel">Settings</button>
+          </div>
+        )}
+        <ThemeSelect />
         <button type="button" onClick={reset}>Reset demo</button>
       </header>
       {engine === 'failed' && (
@@ -90,9 +101,16 @@ function Workspace() {
           The data engine could not start: {engineError}. Reload the page, or try a current browser with WebAssembly enabled.
         </p>
       )}
-      <nav className="side left" aria-label="Add nodes"><h2>Add a node</h2><Palette onAdd={() => undefined} /></nav>
+      <nav id="palette-panel" className="side left" popover={drawer} aria-label="Add nodes">
+        {narrow && <button type="button" className="close-drawer" popoverTarget="palette-panel" popoverTargetAction="hide">Close</button>}
+        <h2>Add a node</h2>
+        <Palette onAdd={() => narrow && document.getElementById('palette-panel')?.hidePopover()} />
+      </nav>
       <main className="stage" aria-label="Pipeline canvas"><Canvas onNotice={setNotice} /></main>
-      <aside className="side right" aria-label="Node settings"><Inspector /></aside>
+      <aside id="settings-panel" className="side right" popover={drawer} aria-label="Node settings">
+        {narrow && <button type="button" className="close-drawer" popoverTarget="settings-panel" popoverTargetAction="hide">Close</button>}
+        <Inspector />
+      </aside>
       <Preview />
       <p className="notice" role="alert">{notice}</p>
     </div>

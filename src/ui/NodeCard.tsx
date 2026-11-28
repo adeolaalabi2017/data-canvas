@@ -14,6 +14,7 @@ export function NodeCard({ id }: NodeProps) {
   if (!node || !step) return null;
 
   const def = registry[node.kind];
+  const title = nodeTitle(nodes, id);
   const current = isCurrent(step, result);
   const failed = loadError ?? (result?.status === 'error' ? result.message : null);
   const note = failed ?? (step.status !== 'ready' ? step.message : result?.status === 'waiting' ? result.message : null);
@@ -25,8 +26,8 @@ export function NodeCard({ id }: NodeProps) {
           style={def.inputs > 1 ? { top: port === 0 ? '32%' : '72%' } : undefined}
           aria-label={def.inputs > 1 ? (port === 0 ? 'Left input' : 'Right input') : 'Input'} />
       ))}
-      <p className="node-kind">{def.label}</p>
-      <p className="node-title">{nodeTitle(nodes, id)}</p>
+      {title !== def.label && <p className="node-kind">{def.label}</p>}
+      <p className="node-title">{title}</p>
       {note ? (
         <p className={failed ? 'node-note error' : 'node-note'}>{note}</p>
       ) : (

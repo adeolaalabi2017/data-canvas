@@ -97,6 +97,12 @@ describe('runtime', () => {
     expect(useGraph.getState().nodes[0].config).toEqual(before);
   });
 
+  it('forgets a file error once the node is reset', async () => {
+    await useRuntime.getState().loadFile('orders', new File([], 'empty.csv'));
+    useGraph.getState().reset();
+    expect(useRuntime.getState().loadErrors).toEqual({});
+  });
+
   it('reports a failed engine', async () => {
     await useRuntime.getState().init(async () => { throw new Error('no wasm'); }, async () => new Uint8Array());
     expect(useRuntime.getState()).toMatchObject({ engine: 'failed', engineError: 'no wasm' });

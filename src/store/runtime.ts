@@ -101,3 +101,14 @@ export const useRuntime = create<RuntimeState>()((set, get) => ({
     });
   },
 }));
+
+// A file error belongs to the settings it happened under.
+useGraph.subscribe(({ nodes }, before) => {
+  if (nodes === before.nodes) return;
+  const { loadErrors } = useRuntime.getState();
+  const unchanged = Object.entries(loadErrors).filter(([id]) => {
+    const config = nodes.find((n) => n.id === id)?.config;
+    return config !== undefined && config === before.nodes.find((n) => n.id === id)?.config;
+  });
+  if (unchanged.length !== Object.keys(loadErrors).length) useRuntime.setState({ loadErrors: Object.fromEntries(unchanged) });
+});
