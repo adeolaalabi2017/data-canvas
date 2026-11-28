@@ -11,6 +11,10 @@ const PATHS: Record<NodeKind, string> = {
   dates: 'M4 6h16v14H4zM4 11h16M9 3v5M15 3v5',
   // Two paths merging.
   join: 'M4 6h4c5 0 4 6 9 6h3M4 18h4c5 0 4-6 9-6M17 9l3 3-3 3',
+  // A funnel.
+  filter: 'M4 5h16l-6 7v6l-4 2v-8z',
+  // Bars of falling length.
+  sort: 'M4 7h16M4 12h11M4 17h6',
   // A download arrow.
   output: 'M12 4v11M7 11l5 5 5-5M5 20h14',
 };

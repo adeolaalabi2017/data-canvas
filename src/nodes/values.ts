@@ -41,3 +41,19 @@ export function numberTextSQL(expr: string, decimal: Decimal): string {
   const trimmed = `CASE WHEN contains(${text}, '.') THEN rtrim(rtrim(${text}, '0'), '.') ELSE ${text} END`;
   return decimal === 'comma' ? `replace(${trimmed}, '.', ',')` : trimmed;
 }
+
+export function isDate(value: string): boolean {
+  const date = new Date(`${value}T00:00:00Z`);
+  return /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value);
+}
+
+/** The comparable form of a text column. */
+export function keySQL(expr: string, as: CompareAs, decimal: Decimal): string {
+  if (as === 'number') return numberSQL(expr, decimal);
+  return as === 'date' ? dateSQL(expr) : expr;
+}
+
+/** Counts non-empty values that cannot be read as asked. */
+export function unreadableSQL(expr: string, as: 'number' | 'date', decimal: Decimal): string {
+  return `count(*) FILTER (WHERE ${expr} IS NOT NULL AND (${keySQL(expr, as, decimal)}) IS NULL)`;
+}

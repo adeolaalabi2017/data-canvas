@@ -12,6 +12,8 @@ const HELP: Record<NodeKind, string> = {
   dates: 'One date format',
   join: 'Combine two tables',
   output: 'Download the result',
+  filter: 'Keep matching rows',
+  sort: 'Order and cut rows',
 };
 
 export function Palette({ onAdd }: { onAdd(): void }) {
