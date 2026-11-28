@@ -1,0 +1,13 @@
+order_id,customer_id,email,order_date,amount
+O1,C1,a@x.com,2024-01-05,10
+O2,C2,b@x.com,03/04/24,20
+O3,C3, c@x.com ,5 Jan 2024,30
+O4,C4,d@x.com,not a date,40
+O5,C1,,2024-02-01,50
+O6,C2,e@x.com,2024/02/02,60
+O7,C3,f@x.com,15/02/2024,70
+O8,C4,  ,2024-03-01,80
+O9,C1,g@x.com,2024-03-02,90
+O10,C5,h@x.com,2024-03-03,100
+O1,C1,a@x.com,2024-01-05,10
+O2,C2,b@x.com,03/04/24,20
