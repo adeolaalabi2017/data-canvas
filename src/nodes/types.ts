@@ -50,6 +50,6 @@ export interface NodeDef<K extends NodeKind> {
   columns(config: Configs[K], inputs: Relation[]): string[];
   /** A SELECT that includes the row id column. */
   toSQL(config: Configs[K], inputs: Relation[]): string;
-  /** A query returning one column `n`: values this node could not parse. */
-  unparsedSQL?(config: Configs[K], inputs: Relation[]): string;
+  /** A query returning one column `n`: values this node could not parse. Null when it reads none. */
+  unparsedSQL?(config: Configs[K], inputs: Relation[]): string | null;
 }

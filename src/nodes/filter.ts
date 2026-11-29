@@ -58,6 +58,6 @@ export const filter: NodeDef<'filter'> = {
     // Each column is counted once however many conditions read it.
     const columns = new Map(config.conditions.filter(reads).map((c) => [`${c.column}\n${c.as}`, c]));
     const counts = [...columns.values()].map((c) => unreadableSQL(ident(c.column), c.as as 'number' | 'date', config.decimal));
-    return `SELECT ${counts.join(' + ') || '0'} AS n FROM ${ident(input.view)}`;
+    return counts.length ? `SELECT ${counts.join(' + ')} AS n FROM ${ident(input.view)}` : null;
   },
 };

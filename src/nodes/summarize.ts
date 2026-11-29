@@ -93,6 +93,6 @@ export const summarize: NodeDef<'summarize'> = {
   unparsedSQL(config, [input]) {
     const counts = numericColumns(config).map((c) => unreadableSQL(ident(c), 'number', config.decimal));
     if (config.dateColumn) counts.push(unreadableSQL(ident(config.dateColumn), 'date', config.decimal));
-    return `SELECT ${counts.join(' + ') || '0'} AS n FROM ${ident(input.view)}`;
+    return counts.length ? `SELECT ${counts.join(' + ')} AS n FROM ${ident(input.view)}` : null;
   },
 };

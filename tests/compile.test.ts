@@ -54,3 +54,26 @@ describe('compile', () => {
     expect(step(after, 'side').signature).toBe(step(before, 'side').signature);
   });
 });
+
+describe('counting unreadable values', () => {
+  const step = (kind: 'filter' | 'sort' | 'summarize' | 'tile', config: object) =>
+    compile(graph([src(), node('n', kind, config)], [edge('s', 'n')])).find((s) => s.nodeId === 'n')!;
+
+  it.each([
+    ['filter', { conditions: [{ column: 'a', test: 'is', value: 'x', as: 'text' }] }],
+    ['sort', { column: 'a', as: 'text' }],
+    ['summarize', { measures: [{ fn: 'rows', column: '' }] }],
+    ['tile', { chart: 'table' }],
+  ] as const)('asks nothing of the database when a %s node reads no numbers or dates', (kind, config) => {
+    expect(step(kind, config)).toMatchObject({ status: 'ready', unparsedSQL: null });
+  });
+
+  it.each([
+    ['filter', { conditions: [{ column: 'a', test: 'gt', value: '1', as: 'number' }] }],
+    ['sort', { column: 'a' }],
+    ['summarize', { measures: [{ fn: 'sum', column: 'a' }] }],
+    ['tile', { valueColumn: 'a' }],
+  ] as const)('counts with one aggregate query when a %s node does', (kind, config) => {
+    expect(step(kind, config).unparsedSQL).toContain('count(*) FILTER');
+  });
+});

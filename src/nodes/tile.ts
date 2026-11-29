@@ -25,7 +25,7 @@ export const tile: NodeDef<'tile'> = {
   columns: (_config, [input]) => input.columns,
   toSQL: (_config, [input]) => `SELECT * FROM ${ident(input.view)}`,
   unparsedSQL(config, [input]) {
-    const count = config.chart === 'table' ? '0' : unreadableSQL(ident(config.valueColumn), 'number', config.decimal);
-    return `SELECT ${count} AS n FROM ${ident(input.view)}`;
+    if (config.chart === 'table') return null;
+    return `SELECT ${unreadableSQL(ident(config.valueColumn), 'number', config.decimal)} AS n FROM ${ident(input.view)}`;
   },
 };

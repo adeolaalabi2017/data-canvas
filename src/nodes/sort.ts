@@ -24,7 +24,7 @@ export const sort: NodeDef<'sort'> = {
     return config.limit === null ? ordered : `SELECT * FROM (${ordered}) AS ranked WHERE ${ROW_ID} <= ${config.limit}`;
   },
   unparsedSQL(config, [input]) {
-    const count = config.as === 'text' ? '0' : unreadableSQL(ident(config.column), config.as, config.decimal);
-    return `SELECT ${count} AS n FROM ${ident(input.view)}`;
+    if (config.as === 'text') return null;
+    return `SELECT ${unreadableSQL(ident(config.column), config.as, config.decimal)} AS n FROM ${ident(input.view)}`;
   },
 };
