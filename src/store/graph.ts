@@ -38,7 +38,7 @@ export function exampleGraph(): Graph {
       at('by_month', 'summarize', 1200, 350, { dateColumn: 'order_date', period: 'month', measures: [sum] }),
       tile('t_month', 1400, 350, { title: 'Revenue by month', chart: 'line', labelColumn: 'order_date_month', valueColumn: 'sum_amount' }),
       at('by_segment', 'summarize', 1000, 420, { groups: ['segment'], measures: [sum] }),
-      tile('t_segment', 1200, 490, { title: 'Revenue by segment', chart: 'bar', labelColumn: 'segment', valueColumn: 'sum_amount' }),
+      tile('t_segment', 1200, 490, { title: 'Revenue by segment', chart: 'bar', labelColumn: 'segment', valueColumn: 'sum_amount', decimals: 2 }),
       at('by_customer', 'summarize', 1000, 560, { groups: ['customer_id', 'name'], measures: [sum] }),
       at('top', 'sort', 1200, 630, { column: 'sum_amount', as: 'number', direction: 'desc', limit: 10 }),
       tile('t_top', 1400, 630, { title: 'Top 10 customers', chart: 'table' }),

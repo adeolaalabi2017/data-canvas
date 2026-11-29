@@ -1,6 +1,6 @@
 import { useRuntime } from '../store/runtime';
 
-/** Shown over the canvas until the data engine is ready. */
+/** Shown over either view until the data engine is ready. */
 export function EngineProgress() {
   const engine = useRuntime((s) => s.engine);
   const download = useRuntime((s) => s.download);

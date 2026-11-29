@@ -33,3 +33,22 @@ export function formatSql(sql: string): string {
     .map((part, i) => (i % 2 ? part : part.replace(/ (FROM|WHERE|QUALIFY|INNER JOIN|LEFT JOIN|ON) /g, '\n$1 ')))
     .join('');
 }
+
+/** The first thing upstream (or at the node) that stops it from updating, if anything has failed. */
+export function blockedReason(
+  g: Graph,
+  steps: Step[],
+  results: Map<string, NodeResult>,
+  id: string,
+  loadErrors: Record<string, string> = {},
+): string | null {
+  for (const edge of g.edges.filter((e) => e.target === id)) {
+    const upstream = blockedReason(g, steps, results, edge.source, loadErrors);
+    if (upstream) return upstream;
+  }
+  const step = steps.find((s) => s.nodeId === id);
+  const result = results.get(id);
+  const own =
+    loadErrors[id] ?? (step?.status === 'unconfigured' ? step.message : result?.status === 'error' ? result.message : null);
+  return own ? `${nodeTitle(g.nodes, id)}: ${own}` : null;
+}

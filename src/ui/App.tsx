@@ -4,12 +4,15 @@ import { createBrowserExecutor } from '../engine/duckdb';
 import type { SampleName } from '../nodes/types';
 import { useGraph } from '../store/graph';
 import { useRuntime } from '../store/runtime';
+import { useView } from '../store/view';
 import { Canvas, FIT } from './Canvas';
+import { Dashboard } from './Dashboard';
 import { EngineProgress } from './EngineProgress';
 import { Inspector } from './Inspector';
 import { Palette } from './Palette';
 import { Preview } from './Preview';
 import { ThemeSelect } from './ThemeSelect';
+import { ViewSwitch } from './ViewSwitch';
 import { useCountUp } from './useCountUp';
 import { useNarrow } from './useNarrow';
 import { useSteps } from './useSteps';
@@ -67,7 +70,9 @@ function Totals() {
 
 function Workspace() {
   useEngine();
-  const { engine, engineError, running } = useRuntime();
+  const { engine, engineError, running, notice: fileNotice, dismiss } = useRuntime();
+  const view = useView((s) => s.view);
+  const onCanvas = view === 'canvas';
   const { fitView } = useReactFlow();
   const [notice, setNotice] = useState('');
   const narrow = useNarrow();
@@ -87,12 +92,13 @@ function Workspace() {
   const status = engine === 'booting' ? 'Loading the data engine…' : engine === 'failed' ? 'The data engine failed to start' : running ? 'Running…' : 'Up to date';
 
   return (
-    <div className="app">
+    <div className="app" data-view={view}>
       <header className="topbar">
         <h1>Data Canvas</h1>
+        <ViewSwitch />
         <p className="status" role="status" data-state={engine === 'ready' ? (running ? 'busy' : 'ready') : engine === 'failed' ? 'failed' : 'busy'}>{status}</p>
-        <Totals />
-        {narrow && (
+        {onCanvas && <Totals />}
+        {narrow && onCanvas && (
           <div className="row">
             <button type="button" popoverTarget="palette-panel">Add node</button>
             <button type="button" popoverTarget="settings-panel">Settings</button>
@@ -101,22 +107,33 @@ function Workspace() {
         <ThemeSelect />
         <button type="button" onClick={reset}>Reset demo</button>
       </header>
-      {engine === 'failed' && (
-        <p className="banner error" role="alert">
-          The data engine could not start: {engineError}. Reload the page, or try a current browser with WebAssembly enabled.
-        </p>
+      {(engine === 'failed' || fileNotice) && (
+        <div className="banners">
+          {engine === 'failed' && (
+            <p className="banner error" role="alert">
+              The data engine could not start: {engineError}. Reload the page, or try a current browser with WebAssembly enabled.
+            </p>
+          )}
+          {fileNotice && (
+            <div className="banner" role="alert">
+              <p>{fileNotice}</p>
+              <button type="button" onClick={dismiss}>Dismiss</button>
+            </div>
+          )}
+        </div>
       )}
-      <nav id="palette-panel" className="side left" popover={drawer} aria-label="Add nodes">
+      <nav id="palette-panel" className="side left" hidden={!onCanvas} popover={drawer} aria-label="Add nodes">
         {narrow && <button type="button" className="close-drawer" popoverTarget="palette-panel" popoverTargetAction="hide">Close</button>}
         <h2>Add a node</h2>
         <Palette onAdd={() => narrow && document.getElementById('palette-panel')?.hidePopover()} />
       </nav>
-      <main className="stage" aria-label="Pipeline canvas"><Canvas onNotice={setNotice} /><EngineProgress /></main>
-      <aside id="settings-panel" className="side right" popover={drawer} aria-label="Node settings">
+      <main className="stage" hidden={!onCanvas} aria-label="Pipeline canvas"><Canvas onNotice={setNotice} /></main>
+      <aside id="settings-panel" className="side right" hidden={!onCanvas} popover={drawer} aria-label="Node settings">
         {narrow && <button type="button" className="close-drawer" popoverTarget="settings-panel" popoverTargetAction="hide">Close</button>}
         <Inspector />
       </aside>
-      <Preview />
+      {onCanvas ? <Preview /> : <Dashboard />}
+      <EngineProgress />
       <p className="notice" role="alert">{notice}</p>
     </div>
   );
