@@ -1,6 +1,5 @@
 import { create } from 'zustand';
 import type { SqlExecutor } from '../engine/executor';
-import { compile } from '../engine/compile';
 import { loadSource, runPipeline, type NodeResult } from '../engine/run';
 import type { SampleName } from '../nodes/types';
 import { sampleConfig, useGraph } from './graph';
@@ -78,7 +77,7 @@ export const useRuntime = create<RuntimeState>()((set, get) => ({
       const columns = await get().withDb((database) => loadSource(database, fileId, bytes));
       useGraph.getState().updateConfig<'source'>(nodeId, { fileId, fileName: file.name, sample: null, columns });
       const graph = useGraph.getState();
-      set({ notice: swapProblems(graph, compile(graph)) });
+      set({ notice: swapProblems(graph) });
     } catch (error) {
       set((s) => ({ loadErrors: { ...s.loadErrors, [nodeId]: message(error) } }));
     }
@@ -133,5 +132,5 @@ useGraph.subscribe(({ nodes }, before) => {
 // The notice follows the pipeline: fixing it, or resetting, clears it.
 useGraph.subscribe((graph, before) => {
   if ((graph.nodes === before.nodes && graph.edges === before.edges) || !useRuntime.getState().notice) return;
-  useRuntime.setState({ notice: swapProblems(graph, compile(graph)) });
+  useRuntime.setState({ notice: swapProblems(graph) });
 });

@@ -134,6 +134,22 @@ describe('example dashboard', () => {
     expect(useRuntime.getState().notice).toBeNull();
   });
 
+  it('names nodes behind the first one that stopped', async () => {
+    useGraph.getState().reset();
+    const csv = 'order_id,customer_id,email,amount\n1,C0001,a@x.com,5\n';
+    await useRuntime.getState().loadFile('orders', new File([csv], 'undated.csv'));
+    expect(useRuntime.getState().notice).toBe('Missing column "order_date" in Standardize dates, Filter, Group and summarize 2');
+    useGraph.getState().reset();
+  });
+
+  it('names every missing column once, across both join inputs', async () => {
+    await useRuntime.getState().loadFile('orders', new File(['order_id,email\n1,a@x.com\n'], 'bare.csv'));
+    expect(useRuntime.getState().notice).toBe(
+      'Missing columns "order_date", "customer_id", "amount" in Standardize dates, Join, Group and summarize 1, Filter, Group and summarize 2, Group and summarize 3, Group and summarize 4',
+    );
+    useGraph.getState().reset();
+  });
+
   it('dismisses the notice', () => {
     useRuntime.setState({ notice: 'x' });
     useRuntime.getState().dismiss();
