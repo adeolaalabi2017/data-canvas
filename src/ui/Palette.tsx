@@ -15,6 +15,7 @@ const HELP: Record<NodeKind, string> = {
   filter: 'Keep matching rows',
   sort: 'Order and cut rows',
   summarize: 'Totals per group',
+  tile: 'Show on the dashboard',
 };
 
 export function Palette({ onAdd }: { onAdd(): void }) {

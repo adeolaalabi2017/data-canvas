@@ -1,6 +1,6 @@
 import type { CompareAs, Decimal } from './values';
 
-export type NodeKind = 'source' | 'dedupe' | 'missing' | 'dates' | 'join' | 'output' | 'filter' | 'sort' | 'summarize';
+export type NodeKind = 'source' | 'dedupe' | 'missing' | 'dates' | 'join' | 'output' | 'filter' | 'sort' | 'summarize' | 'tile';
 export type Test = 'is' | 'is_not' | 'contains' | 'empty' | 'not_empty' | 'gt' | 'gte' | 'lt' | 'lte';
 export interface Condition {
   column: string;
@@ -24,6 +24,7 @@ export interface Configs {
   join: { type: 'inner' | 'left'; leftKey: string; rightKey: string };
   output: { fileName: string };
   filter: { conditions: Condition[]; match: 'all' | 'any'; decimal: Decimal };
+  tile: { title: string; chart: 'number' | 'bar' | 'line' | 'table'; labelColumn: string; valueColumn: string; prefix: string; decimals: number; decimal: Decimal };
   summarize: { groups: string[]; dateColumn: string; period: 'day' | 'week' | 'month'; measures: Measure[]; decimal: Decimal };
   sort: { column: string; as: CompareAs; direction: 'asc' | 'desc'; limit: number | null; decimal: Decimal };
 }

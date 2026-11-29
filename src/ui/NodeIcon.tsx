@@ -17,6 +17,8 @@ const PATHS: Record<NodeKind, string> = {
   sort: 'M4 7h16M4 12h11M4 17h6',
   // A sigma.
   summarize: 'M17 6V4H6l7 8-7 8h11v-2',
+  // A chart in a frame.
+  tile: 'M4 5h16v14H4zM8 15v-3M12 15V9M16 15v-5',
   // A download arrow.
   output: 'M12 4v11M7 11l5 5 5-5M5 20h14',
 };

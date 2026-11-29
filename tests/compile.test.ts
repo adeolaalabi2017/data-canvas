@@ -19,7 +19,10 @@ describe('connection rules', () => {
     expect(connectionError(g, 'o', 'b', 0)).toBe('An output node has nothing to pass on');
     expect(connectionError(g, 'a', 's', 0)).toBe('That node has no such input');
   });
-  it.todo('refuses wiring from a tile');
+  it('refuses wiring from a tile', () => {
+    const withTile = graph([...g.nodes, node('t', 'tile')]);
+    expect(connectionError(withTile, 't', 'b', 0)).toBe('A tile has nothing to pass on');
+  });
   it('accepts a valid connection', () => {
     expect(connectionError(g, 'b', 'o', 0)).toBeNull();
   });

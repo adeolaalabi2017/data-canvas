@@ -176,7 +176,7 @@ export async function exportCsv(db: SqlExecutor, view: string, columns: string[]
  * Redefines the views up to this node from the given steps, then returns its step.
  * An abandoned run can leave newer definitions behind, so reads never trust what is there.
  */
-async function currentView(db: SqlExecutor, steps: Step[], nodeId: string): Promise<Step> {
+export async function currentView(db: SqlExecutor, steps: Step[], nodeId: string): Promise<Step> {
   const end = steps.findIndex((s) => s.nodeId === nodeId);
   for (const [i, step] of steps.slice(0, end + 1).entries()) {
     if (step.status !== 'ready') continue;
