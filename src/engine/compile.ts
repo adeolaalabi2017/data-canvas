@@ -43,13 +43,15 @@ export function compile(g: Graph): Step[] {
     if (problem) return finish(blocked('unconfigured', problem));
 
     const sql = def.toSQL(node.config, inputs);
+    const unparsedSQL = def.unparsedSQL?.(node.config, inputs) ?? null;
     return finish({
       nodeId: id,
       view: viewName(id),
       columns: def.columns(node.config, inputs),
       sql,
-      unparsedSQL: def.unparsedSQL?.(node.config, inputs) ?? null,
-      signature: JSON.stringify([viewName(id), sql, parents.map((p) => p!.signature)]),
+      unparsedSQL,
+      // The count of unreadable values can change while the rows stay the same.
+      signature: JSON.stringify([viewName(id), sql, unparsedSQL, parents.map((p) => p!.signature)]),
       status: 'ready',
       message: null,
     });

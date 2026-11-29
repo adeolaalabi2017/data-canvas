@@ -3,7 +3,7 @@ import { compile } from '../src/engine/compile';
 import type { NodeResult } from '../src/engine/run';
 import { initialView, useView } from '../src/store/view';
 import { exampleGraph, useGraph } from '../src/store/graph';
-import { blockedReason } from '../src/ui/view';
+import { blockedReason, fileProblem } from '../src/ui/view';
 
 describe('why a tile cannot update', () => {
   const g = exampleGraph();
@@ -20,6 +20,14 @@ describe('why a tile cannot update', () => {
   });
   it('says nothing when only waiting for results', () => {
     expect(blockedReason(g, compile(g), new Map(), 't_segment')).toBeNull();
+  });
+});
+
+describe('a newly chosen file that could not be read', () => {
+  it('is reported on every tile it feeds, so old figures are not shown as new', () => {
+    const g = exampleGraph();
+    expect(fileProblem(g, { orders: 'The file is empty' }, 't_segment')).toBe('orders.csv: The file is empty');
+    expect(fileProblem(g, { elsewhere: 'x' }, 't_segment')).toBeNull();
   });
 });
 

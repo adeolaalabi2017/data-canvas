@@ -8,11 +8,14 @@ const MAX_WHOLE_DIGITS = 28;
 
 const marks = (decimal: Decimal) => (decimal === 'point' ? { mark: '.', group: ',' } : { mark: ',', group: '.' });
 
-/** Thousands separators are accepted only in groups of three, so "1,5" is never read as 15. */
+/**
+ * Thousands separators are accepted only in groups of three after a leading digit other than zero,
+ * so neither "1,5" nor "0,625" is ever read as a whole number.
+ */
 function pattern(decimal: Decimal): string {
   const { mark, group } = marks(decimal);
   const m = `[${mark}]`;
-  return `^[+-]?(([0-9]{1,3}([${group}][0-9]{3})+|[0-9]+)(${m}[0-9]+)?|${m}[0-9]+)$`;
+  return `^[+-]?(([1-9][0-9]{0,2}([${group}][0-9]{3})+|[0-9]+)(${m}[0-9]+)?|${m}[0-9]+)$`;
 }
 
 export function isNumber(value: string, decimal: Decimal): boolean {
@@ -35,11 +38,16 @@ export function dateSQL(expr: string): string {
   return `CASE WHEN regexp_matches(${expr}, '^[0-9]{4}-[0-9]{2}-[0-9]{2}$') THEN TRY_CAST(${expr} AS DATE) END`;
 }
 
-/** Writes a decimal expression back as text, without trailing zeros, using the chosen separator. */
+/**
+ * Writes a decimal expression back as text using the chosen separator, without trailing zeros.
+ * Exactly three decimals get a fourth: "2,125" would read as 2125 where the other separator is
+ * set, while "2,1250" is reported there as unreadable.
+ */
 export function numberTextSQL(expr: string, decimal: Decimal): string {
   const text = `CAST(${expr} AS VARCHAR)`;
   const trimmed = `CASE WHEN contains(${text}, '.') THEN rtrim(rtrim(${text}, '0'), '.') ELSE ${text} END`;
-  return decimal === 'comma' ? `replace(${trimmed}, '.', ',')` : trimmed;
+  const safe = `regexp_replace(${trimmed}, '([.][0-9]{3})$', '\\10')`;
+  return decimal === 'comma' ? `replace(${safe}, '.', ',')` : safe;
 }
 
 export function isDate(value: string): boolean {

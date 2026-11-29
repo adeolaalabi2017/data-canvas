@@ -52,3 +52,13 @@ export function blockedReason(
     loadErrors[id] ?? (step?.status === 'unconfigured' ? step.message : result?.status === 'error' ? result.message : null);
   return own ? `${nodeTitle(g.nodes, id)}: ${own}` : null;
 }
+
+/** A chosen file that could not be read, anywhere upstream. The old file's results are still there. */
+export function fileProblem(g: Graph, loadErrors: Record<string, string>, id: string): string | null {
+  if (loadErrors[id]) return `${nodeTitle(g.nodes, id)}: ${loadErrors[id]}`;
+  for (const edge of g.edges.filter((e) => e.target === id)) {
+    const upstream = fileProblem(g, loadErrors, edge.source);
+    if (upstream) return upstream;
+  }
+  return null;
+}

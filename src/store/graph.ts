@@ -116,8 +116,8 @@ export function restore(raw: string | null): Graph {
       (kept, e) => (connectionError({ nodes, edges: kept }, e.source, e.target, e.port) ? kept : [...kept, e]),
       [],
     );
-    const layout = saved.layout ?? [];
-    if (!layoutCheck(layout)) throw new Error('bad layout');
+    // Layout is cosmetic: a bad one is forgotten rather than costing the whole pipeline.
+    const layout = layoutCheck(saved.layout) ? saved.layout! : [];
     return { nodes, edges, layout };
   } catch {
     return exampleGraph();

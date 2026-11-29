@@ -151,6 +151,22 @@ describe('summarize', () => {
     expect(out.rows).toEqual([['x', '1,75'], ['z', '2,25'], ['y', '10']]);
   });
 
+  it.each([['comma', 'point'], ['point', 'comma']] as const)(
+    'never lets %s output with three decimals be read as thousands by a %s reader',
+    async (written, read) => {
+      const [one, thirty] = written === 'comma' ? ['1,125', '30'] : ['1.125', '30'];
+      const csv = `g;v\na;${one}\na;1\nb;${thirty}\n`;
+      const sum = group({ groups: ['g'], measures: [m('sum', 'v')], decimal: written });
+      const same = await chain(csv, sum, node('o', 'sort', { column: 'sum_v', as: 'number', direction: 'desc', decimal: written }));
+      expect(same.rows.map((r) => r[0])).toEqual(['b', 'a']);
+      expect(same.result.unparsed).toBe(0);
+      const other = await chain(csv, sum, node('o', 'sort', { column: 'sum_v', as: 'number', direction: 'desc', decimal: read }));
+      // The mismatched value is reported as unreadable, never silently read as 2125.
+      expect(other.rows.map((r) => r[0])).toEqual(['b', 'a']);
+      expect(other.result.unparsed).toBe(1);
+    },
+  );
+
   it('keeps every column when names collide', async () => {
     const out = await chain('rows,SUM_a,a\nk,x,2\n', group({ groups: ['rows', 'SUM_a'], measures: [m('rows'), m('sum', 'a'), m('sum', 'a')] }));
     expect(out.result.columns).toEqual(['rows', 'SUM_a', 'rows_2', 'sum_a_2', 'sum_a_3']);

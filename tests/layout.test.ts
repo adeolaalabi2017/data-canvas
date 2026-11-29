@@ -18,6 +18,10 @@ describe('tile layout', () => {
   it('keeps the saved order, drops unknown ids and appends new tiles', () => {
     expect(orderedTiles(g)).toEqual([{ id: 'c', wide: true }, { id: 'a', wide: false }, { id: 'b', wide: false }]);
   });
+  it('shows a tile once even when saved twice', () => {
+    const twice = { ...g, layout: [{ id: 'a', wide: true }, { id: 'a', wide: false }] };
+    expect(ids(orderedTiles(twice))).toEqual(['a', 'b', 'c']);
+  });
   it('moves a tile and stops at both ends', () => {
     expect(ids(moveTile(g, 'a', -1))).toEqual(['a', 'c', 'b']);
     expect(ids(moveTile(g, 'c', -1))).toEqual(['c', 'a', 'b']);
@@ -45,9 +49,13 @@ describe('saving the dashboard', () => {
     const saved = { nodes: [{ id: 'n', kind, position: { x: 0, y: 0 }, config }], edges: [] };
     expect(restore(JSON.stringify(saved))).toEqual(exampleGraph());
   });
-  it.each([{ layout: 'wide' }, { layout: [{ id: 1, wide: true }] }])('falls back to the example for %j', (extra) => {
-    expect(restore(JSON.stringify({ nodes: [], edges: [], ...extra }))).toEqual(exampleGraph());
-  });
+  it.each([{ layout: 'wide' }, { layout: [{ id: 1, wide: true }] }, { layout: [{ id: 't', wide: 1 }] }])(
+    'keeps the pipeline and forgets only the layout for %j',
+    (extra) => {
+      const nodes = [{ id: 't', kind: 'tile', position: { x: 0, y: 0 }, config: {} }];
+      expect(restore(JSON.stringify({ nodes, edges: [], ...extra }))).toMatchObject({ nodes: [{ id: 't' }], layout: [] });
+    },
+  );
 });
 
 describe('example dashboard', () => {

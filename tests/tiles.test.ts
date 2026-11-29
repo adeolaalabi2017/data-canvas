@@ -82,6 +82,18 @@ describe('tile data', () => {
   });
 });
 
+describe('unreadable count after a settings change', () => {
+  it('is worked out again although the rows are unchanged', async () => {
+    const columns = await loadSource(db, 'recount', new TextEncoder().encode('k,v\n1,x\n2,y\n'));
+    const build = (valueColumn: string) =>
+      graph([node('s', 'source', { fileId: 'recount', columns }), node('t', 'tile', { chart: 'bar', labelColumn: 'k', valueColumn })], [edge('s', 't')]);
+    const first = (await runPipeline(db, build('k'), new Map(), () => false))!;
+    expect(first.get('t')!.unparsed).toBe(0);
+    const second = (await runPipeline(db, build('v'), first, () => false))!;
+    expect(second.get('t')!.unparsed).toBe(2);
+  });
+});
+
 describe('unreadable values upstream', () => {
   it('adds a node and each ancestor once', () => {
     const g = graph(

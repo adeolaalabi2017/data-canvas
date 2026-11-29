@@ -6,7 +6,7 @@ import { useView } from '../store/view';
 import { TileBody } from './charts/TileBody';
 import { useSteps } from './useSteps';
 import { useTileData } from './useTileData';
-import { blockedReason } from './view';
+import { blockedReason, fileProblem } from './view';
 
 interface Props {
   id: string;
@@ -21,10 +21,12 @@ export function TileCard({ id, config, wide, first, last }: Props) {
   const { results, loadErrors, engine } = useRuntime();
   const steps = useSteps();
   const show = useView((s) => s.show);
-  const data = useTileData(id, config);
+  const loaded = useTileData(id, config);
+  const refused = fileProblem({ nodes, edges }, loadErrors, id);
+  const data = refused ? null : loaded;
   const title = config.title.trim() || 'Untitled tile';
   const unreadable = data ? unreadableThrough({ nodes, edges }, results, id) : 0;
-  const blocked = data ? null : blockedReason({ nodes, edges }, steps, results, id, loadErrors);
+  const blocked = data ? null : (refused ?? blockedReason({ nodes, edges }, steps, results, id));
   const waiting = engine === 'failed' ? 'The data engine is not running' : 'Updating…';
 
   return (

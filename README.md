@@ -34,6 +34,7 @@ Every tile node appears on the Dashboard. Tiles can be moved and widened, and th
 - Each calculating node asks whether decimals use a point (`1,234.56`) or a comma (`1.234,56`). Choosing the wrong one can misread values such as `1,234`.
 - Thousands separators are accepted only in groups of three. Currency signs, percent signs and exponents are unreadable.
 - Unreadable values are left out of calculations and counted on the node and on tiles downstream.
+- A calculated result with exactly three decimals is written with a fourth (`2.1250`), so a node set to the other separator reports it instead of reading thousands.
 - Sums are exact to ten decimal places and averages are rounded to six.
 - Date grouping needs `YYYY-MM-DD`, so use Standardize dates first. Weeks start on Monday.
 - A bar chart shows 20 bars, a line chart 500 points and a table tile 20 rows.
