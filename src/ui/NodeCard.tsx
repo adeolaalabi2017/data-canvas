@@ -35,7 +35,7 @@ export function NodeCard({ id }: NodeProps) {
       <div className="node-head">
         <NodeIcon kind={node.kind} />
         <div>
-          {title !== def.label && <p className="node-kind">{def.label}</p>}
+          {!title.startsWith(def.label) && <p className="node-kind">{def.label}</p>}
           <p className="node-title">{title}</p>
         </div>
       </div>
@@ -43,7 +43,7 @@ export function NodeCard({ id }: NodeProps) {
         <p className={failed ? 'node-note error' : 'node-note'}>{note}</p>
       ) : (
         <p className="node-rows">
-          <strong>{rows === null ? '…' : rows.toLocaleString('en')}</strong> <span>rows</span>
+          <strong>{rows === null ? '…' : rows.toLocaleString('en')}</strong> <span>{current && result!.rows === 1 ? 'row' : 'rows'}</span>
           {current && result!.unparsed > 0 && <span className="flag">{result!.unparsed} {def.unreadable}</span>}
         </p>
       )}

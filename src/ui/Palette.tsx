@@ -18,6 +18,11 @@ const HELP: Record<NodeKind, string> = {
   tile: 'Show on the dashboard',
 };
 
+const GROUPS: [string, NodeKind[]][] = [
+  ['Clean', ['source', 'dedupe', 'missing', 'dates', 'join', 'output']],
+  ['Analyse', ['filter', 'summarize', 'sort', 'tile']],
+];
+
 export function Palette({ onAdd }: { onAdd(): void }) {
   const { screenToFlowPosition } = useReactFlow();
 
@@ -31,17 +36,24 @@ export function Palette({ onAdd }: { onAdd(): void }) {
   }
 
   return (
-    <ul className="palette">
-      {(Object.keys(registry) as NodeKind[]).map((kind) => (
-        <li key={kind}>
-          <button type="button" draggable onClick={() => add(kind)}
-            onDragStart={(e) => e.dataTransfer.setData(KIND_DRAG_TYPE, kind)}>
-            <NodeIcon kind={kind} />
-            <strong>{registry[kind].label}</strong>
-            <span>{HELP[kind]}</span>
-          </button>
-        </li>
+    <>
+      {GROUPS.map(([name, kinds]) => (
+        <section key={name} aria-label={name}>
+          <h3>{name}</h3>
+          <ul className="palette">
+            {kinds.map((kind) => (
+              <li key={kind}>
+                <button type="button" draggable title={HELP[kind]} onClick={() => add(kind)}
+                  onDragStart={(e) => e.dataTransfer.setData(KIND_DRAG_TYPE, kind)}>
+                  <NodeIcon kind={kind} />
+                  <strong>{registry[kind].label}</strong>
+                  <span>{HELP[kind]}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
       ))}
-    </ul>
+    </>
   );
 }

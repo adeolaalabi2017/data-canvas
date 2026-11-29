@@ -1,5 +1,9 @@
 import type { ComponentType } from 'react';
 import { connectionError } from '../engine/graph';
+import { FilterSettings } from '../nodes/settings/FilterSettings';
+import { SortSettings } from '../nodes/settings/SortSettings';
+import { SummarizeSettings } from '../nodes/settings/SummarizeSettings';
+import { TileSettings } from '../nodes/settings/TileSettings';
 import { DatesSettings } from '../nodes/settings/DatesSettings';
 import { DedupeSettings } from '../nodes/settings/DedupeSettings';
 import { JoinSettings } from '../nodes/settings/JoinSettings';
@@ -13,9 +17,10 @@ import { useGraph } from '../store/graph';
 import { useSteps } from './useSteps';
 import { formatSql, inputColumns, nodeTitle } from './view';
 
-const settings: { [K in NodeKind]?: ComponentType<SettingsProps<K>> } = {
+const settings: { [K in NodeKind]: ComponentType<SettingsProps<K>> } = {
   source: SourceSettings, dedupe: DedupeSettings, missing: MissingSettings,
   dates: DatesSettings, join: JoinSettings, output: OutputSettings,
+  filter: FilterSettings, summarize: SummarizeSettings, sort: SortSettings, tile: TileSettings,
 };
 
 export function Inspector() {
@@ -40,7 +45,7 @@ export function Inspector() {
 
   const def = registry[node.kind];
   const step = steps.find((s) => s.nodeId === node.id);
-  const Settings = settings[node.kind] as unknown as ComponentType<SettingsProps<NodeKind>> | undefined;
+  const Settings = settings[node.kind] as unknown as ComponentType<SettingsProps<NodeKind>>;
   const graph = { nodes, edges };
 
   return (
@@ -63,10 +68,8 @@ export function Inspector() {
           </label>
         );
       })}
-      {Settings && (
-        <Settings nodeId={node.id} config={node.config} inputs={inputColumns(graph, steps, node.id)}
-          onChange={(patch) => updateConfig(node.id, patch)} />
-      )}
+      <Settings nodeId={node.id} config={node.config} inputs={inputColumns(graph, steps, node.id)}
+        onChange={(patch) => updateConfig(node.id, patch)} />
       {step?.sql && (
         <details>
           <summary>SQL for this step</summary>
