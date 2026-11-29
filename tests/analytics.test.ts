@@ -84,6 +84,14 @@ describe('sort', () => {
     expect(ids((await chain(list, sort('number', 'asc'))).rows)).toBe('beacd');
     expect(ids((await chain(list, sort('number', 'desc'))).rows)).toBe('abecd');
   });
+  it('compares as numbers unless told otherwise', async () => {
+    const out = await chain('id,v\na,999\nb,1000\n', node('o', 'sort', { column: 'v', direction: 'desc' }));
+    expect(ids(out.rows)).toBe('ba');
+  });
+  it('reports text sorted by the default as unreadable, keeping input order', async () => {
+    const out = await chain('id,v\na,pear\nb,apple\n', node('o', 'sort', { column: 'v' }));
+    expect([ids(out.rows), out.result.unparsed]).toEqual(['ab', 2]);
+  });
   it('orders text as text', async () => {
     expect(ids((await chain(list, sort('text', 'asc'))).rows)).toBe('abedc');
   });

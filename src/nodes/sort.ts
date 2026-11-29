@@ -9,7 +9,7 @@ export const sort: NodeDef<'sort'> = {
   inputs: 1,
   outputs: 1,
   unreadable: 'unreadable values',
-  defaults: { column: '', as: 'text', direction: 'asc', limit: null, decimal: 'point' },
+  defaults: { column: '', as: 'number', direction: 'asc', limit: null, decimal: 'point' },
   uses: (config) => (config.column ? [{ port: 0, column: config.column }] : []),
   validate(config, [input]) {
     if (!config.column) return 'Choose a column';
