@@ -39,8 +39,9 @@ export function TileCard({ id, config, wide, first, last }: Props) {
       </header>
       {data ? <TileBody config={config} data={data} /> : <p className={blocked ? 'error' : 'hint'}>{blocked ?? waiting}</p>}
       <div className="tile-actions">
-        <button type="button" className="quiet" disabled={first} aria-label={`Move ${title} earlier`} onClick={() => moveTile(id, -1)}>←</button>
-        <button type="button" className="quiet" disabled={last} aria-label={`Move ${title} later`} onClick={() => moveTile(id, 1)}>→</button>
+        {/* aria-disabled, because a truly disabled button drops keyboard focus; moving past an end does nothing. */}
+        <button type="button" className="quiet" aria-disabled={first} aria-label={`Move ${title} earlier`} onClick={() => moveTile(id, -1)}>←</button>
+        <button type="button" className="quiet" aria-disabled={last} aria-label={`Move ${title} later`} onClick={() => moveTile(id, 1)}>→</button>
         <button type="button" className="quiet" aria-pressed={wide} aria-label={`Wide ${title}`} onClick={() => toggleWide(id)}>Wide</button>
         <button type="button" className="quiet" aria-label={`Open ${title} on the canvas`} onClick={() => show('canvas', id)}>Open node</button>
       </div>
