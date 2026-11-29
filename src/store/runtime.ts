@@ -1,8 +1,10 @@
 import { create } from 'zustand';
 import type { SqlExecutor } from '../engine/executor';
+import { compile } from '../engine/compile';
 import { loadSource, runPipeline, type NodeResult } from '../engine/run';
 import type { SampleName } from '../nodes/types';
 import { sampleConfig, useGraph } from './graph';
+import { swapProblems } from './swap';
 
 type CreateExecutor = (onProgress: (fraction: number) => void) => Promise<SqlExecutor>;
 type FetchSample = (name: SampleName) => Promise<Uint8Array>;
@@ -16,6 +18,9 @@ interface RuntimeState {
   results: Map<string, NodeResult>;
   /** File problems, by source node id. */
   loadErrors: Record<string, string>;
+  /** What a newly chosen file lacks, until it is resolved or dismissed. */
+  notice: string | null;
+  dismiss(): void;
   init(create: CreateExecutor, fetchSample: FetchSample): Promise<void>;
   loadFile(nodeId: string, file: File): Promise<void>;
   useSample(nodeId: string, name: SampleName): void;
@@ -39,6 +44,8 @@ export const useRuntime = create<RuntimeState>()((set, get) => ({
   running: false,
   results: new Map(),
   loadErrors: {},
+  notice: null,
+  dismiss: () => set({ notice: null }),
 
   async init(createExecutor, fetchSample) {
     set({ engine: 'booting', engineError: null, download: null });
@@ -70,6 +77,8 @@ export const useRuntime = create<RuntimeState>()((set, get) => ({
       const fileId = `file_${Math.random().toString(36).slice(2, 10)}`;
       const columns = await get().withDb((database) => loadSource(database, fileId, bytes));
       useGraph.getState().updateConfig<'source'>(nodeId, { fileId, fileName: file.name, sample: null, columns });
+      const graph = useGraph.getState();
+      set({ notice: swapProblems(graph, compile(graph)) });
     } catch (error) {
       set((s) => ({ loadErrors: { ...s.loadErrors, [nodeId]: message(error) } }));
     }
@@ -119,4 +128,10 @@ useGraph.subscribe(({ nodes }, before) => {
     return config !== undefined && config === before.nodes.find((n) => n.id === id)?.config;
   });
   if (unchanged.length !== Object.keys(loadErrors).length) useRuntime.setState({ loadErrors: Object.fromEntries(unchanged) });
+});
+
+// The notice follows the pipeline: fixing it, or resetting, clears it.
+useGraph.subscribe((graph, before) => {
+  if ((graph.nodes === before.nodes && graph.edges === before.edges) || !useRuntime.getState().notice) return;
+  useRuntime.setState({ notice: swapProblems(graph, compile(graph)) });
 });

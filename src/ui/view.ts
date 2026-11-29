@@ -7,6 +7,7 @@ export function nodeTitle(nodes: PipelineNode[], id: string): string {
   const node = nodes.find((n) => n.id === id);
   if (!node) return '';
   if (node.kind === 'source' && node.config.fileName) return node.config.fileName;
+  if (node.kind === 'tile' && node.config.title.trim()) return node.config.title;
   const peers = nodes.filter((n) => n.kind === node.kind);
   const label = registry[node.kind].label;
   return peers.length > 1 ? `${label} ${peers.indexOf(node) + 1}` : label;

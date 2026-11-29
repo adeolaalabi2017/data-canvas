@@ -12,9 +12,16 @@ export interface PipelineEdge {
   port: number;
 }
 
+/** One dashboard tile's place and width. */
+export interface TileLayout {
+  id: string;
+  wide: boolean;
+}
+
 export interface Graph {
   nodes: PipelineNode[];
   edges: PipelineEdge[];
+  layout?: TileLayout[];
 }
 
 function reaches(g: Graph, from: string, to: string): boolean {

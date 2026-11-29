@@ -21,7 +21,9 @@ describe('sample data', () => {
 
 describe('example graph', () => {
   it('compiles with every step ready', () => {
-    expect(compile(exampleGraph()).map((s) => s.status)).toEqual(Array(7).fill('ready'));
+    const steps = compile(exampleGraph());
+    expect(steps).toHaveLength(18);
+    expect(steps.filter((s) => s.status !== 'ready')).toEqual([]);
   });
 });
 
@@ -94,7 +96,7 @@ describe('runtime', () => {
   it('runs the example on the samples with the expected counts', async () => {
     await useRuntime.getState().run();
     const { results } = useRuntime.getState();
-    const rows = useGraph.getState().nodes.map((n) => results.get(n.id)?.rows);
+    const rows = ['orders', 'customers', 'dedupe', 'missing', 'dates', 'join', 'output'].map((id) => results.get(id)?.rows);
     expect(rows).toEqual([1050, 200, 1000, 970, 970, 962, 962]);
     expect(results.get('dates')!.unparsed).toBe(12);
   });
